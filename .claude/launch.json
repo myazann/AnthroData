@@ -1,0 +1,27 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "explorer",
+      "runtimeExecutable": "./tai",
+      "runtimeArgs": [
+        "serve",
+        "--port",
+        "8765"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "explorer-python",
+      "runtimeExecutable": "/Users/mertyazan/Desktop/Work/AnthroData/.venv/bin/python",
+      "runtimeArgs": [
+        "-I",
+        "/Users/mertyazan/Desktop/Work/AnthroData/taikit/__main__.py",
+        "serve",
+        "--port",
+        "8765"
+      ],
+      "port": 8765
+    }
+  ]
+}

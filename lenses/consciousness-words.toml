@@ -1,0 +1,4 @@
+name = "Consciousness vocabulary (English text match)"
+description = """Answers to any question that use consciousness or moral-status vocabulary. A literal English \
+match: it misses non-English interviews and paraphrase, and catches some uses about humans."""
+match = '\b(conscious(ness)?|sentien(t|ce)|self-aware(ness)?|moral (status|patient|patienthood)|model welfare|ai welfare|ai rights|qualia|inner (life|experience)|subjective experience)\b'

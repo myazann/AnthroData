@@ -1,0 +1,327 @@
+# Codebook: emotions and evaluations expressed by participants, with their targets.
+# Source of truth. Render a readable copy with: ./tai codebook affect --write
+
+name = "affect"
+title = "Expressed emotion and evaluation, by target"
+version = "0.2"
+drafted = "2026-12-13"
+unit_kind = "span"
+status = """Draft. Built from notes/emotion-anthropomorphism-literature-review.md. Not yet tested for \
+reliability between coders. English only. Code this codebook in a pass that does not see `anthro` codes. v0.2 (2026-12-13) renamed one target code to `other-platform` and its name field to `platform`; no other change yet."""
+
+unit = """One span inside one participant turn: the shortest run of the participant's exact words that carries \
+one expressed emotion or one evaluation. A turn can hold several spans. An interview with no span gets one \
+record `{"id": ..., "none": true}`. Interviewer turns are context only."""
+
+background = """Valence is the dimension human raters agree on for short texts (r = .70 to .78 on sentences \
+and headlines); fine emotion categories agree poorly (GoEmotions, mean interrater r about .28). The codebook \
+therefore codes valence on every span and a coarse category on emotion spans. Targets come from a closed list, \
+because free-text targets reached kappa .15 and entity lists .82 in prior annotation projects. Every code \
+records what a participant expressed. No code claims what a participant felt. Emotions held by an AI ("Claude \
+was happy to help") belong to the `anthro` codebook as experience attributions and are not coded here."""
+
+instructions = """
+1. Read the whole interview once before coding. Code participant turns only.
+2. Copy `span` verbatim from the turn. Keep it short.
+3. `kind` = `emotion` when the participant names or shows a feeling of their own or of other people: an \
+emotion word, an idiom ("blew my mind"), an exclamation. `kind` = `evaluation` when the participant judges \
+something good or bad without a feeling word ("it's accurate", "the pricing is unfair").
+4. Plain reports are not spans: "I use it for email". Ritual thanks to the interviewer are not spans.
+5. Record the `target`: what the emotion or evaluation is about. "I was relieved when my code finally ran" has \
+target `claude` only if the turn credits Claude with the result; otherwise `non-ai`.
+6. Code each distinct emotion or evaluation once per turn. Do not code every adjective in a list separately \
+unless targets or valences differ.
+7. A negated emotion keeps its category with polarity `negated`: "I'm not worried about jobs" is `fear`, \
+`negated`.
+8. Ignore how human-like the participant makes the AI sound. Judge only feeling and judgement.
+9. `notes` records doubts and alternatives considered.
+"""
+
+open_issues = [
+  "Two runs of one model agreed closely on agree-01 (20 interviews, 2026-12-15; codings/anthro/agree-01-summary.md): span F1 0.92, kappa 0.79 to 0.97 by dimension. No test yet with a human or a second model family.",
+  "The line between `emotion` and `evaluation` needs cases (\"I love how fast it is\", \"amazing\").",
+  "Spans that are both warm and anthropomorphic (\"it's like a friend to me\") are coded here by rule 8 and flagged `relational`; check that the flag is usable for the overlap analysis.",
+  "Intensity has two levels; test whether coders agree on it at all.",
+  "Non-AI spans may be too rare for a per-participant score. Report coverage.",
+  "agree-01 gaps (judged minor on 2026-12-15): a bare \"no\" to the unease question (r1-afet35yb turn 18) was a negated `unease` span for one coder and no span for the other; \"I don't like\" split between negated `joy` and `unease` (r1-qt59huhf turn 28); trust has no positive category; `time` split between `now` and `habitual`; `aspect` between `impact` and `competence`; `target` between `ai-society` and `ai-general`; `prompted` does not say whether follow-up questions count.",
+]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "kind"
+type = "single"
+label = "Kind"
+question = "Is the span an expressed emotion or an evaluation?"
+
+[[dimension.code]]
+code = "emotion"
+definition = "A feeling named or shown: emotion word, idiom, exclamation."
+examples = ["invented: \"I was honestly terrified\"", "invented: \"that blew my mind\""]
+
+[[dimension.code]]
+code = "evaluation"
+definition = "A judgement of good or bad, better or worse, with no feeling word."
+examples = ["invented: \"it's far more reliable than the others\"", "r1-v9m3qwd8: says Claude's paid plans are expensive and out of reach"]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "holder"
+type = "single"
+label = "Holder"
+question = "Whose emotion or evaluation is it?"
+rules = "An AI as holder is never coded in this codebook."
+
+[[dimension.code]]
+code = "participant"
+definition = "The participant, including \"I\" inside a recalled episode."
+
+[[dimension.code]]
+code = "we"
+definition = "A group that includes the participant: we, my team, my family, people like me."
+
+[[dimension.code]]
+code = "other-person"
+definition = "Someone else: a child, a coworker, people in general."
+examples = ["r1-v9m3qwd8: the children were excited to see their drawings printed"]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "target"
+type = "single"
+label = "Target"
+question = "What is the emotion or evaluation about?"
+rules = """Choose the most specific target the turn supports. For `other-platform`, write the name in the \
+`platform` field. An outcome the participant credits to an AI takes that AI as target. A social consequence of \
+AI (jobs, misinformation, children's learning) takes `ai-society`."""
+
+[[dimension.code]]
+code = "interviewer"
+definition = "The AI interviewer or this interview."
+
+[[dimension.code]]
+code = "claude"
+definition = "Claude, Claude Code or a named Claude model, and what it did for the participant."
+
+[[dimension.code]]
+code = "chatgpt"
+definition = "ChatGPT, GPT models or OpenAI's assistant, and what it did."
+
+[[dimension.code]]
+code = "gemini"
+definition = "Gemini, Bard or NotebookLM, and what it did."
+
+[[dimension.code]]
+code = "other-platform"
+definition = "Any other named AI platform or model. Name it in `platform`."
+
+[[dimension.code]]
+code = "ai-general"
+definition = "AI as the participant uses it, with no platform named."
+
+[[dimension.code]]
+code = "ai-society"
+definition = "AI's effects on society, work, education, truth, or the future, including future AI."
+
+[[dimension.code]]
+code = "ai-company"
+definition = "Anthropic, OpenAI, Google or the AI industry: conduct, pricing, limits, policy."
+examples = ["r1-v9m3qwd8: trusts Anthropic more for being open when things go wrong"]
+
+[[dimension.code]]
+code = "non-ai"
+definition = "A subject other than AI: the participant's work, family, health, self, institutions, other technology."
+
+[[dimension.code]]
+code = "unclear"
+definition = "No target can be resolved."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "valence"
+type = "single"
+label = "Valence"
+question = "Is the emotion or evaluation positive or negative?"
+
+[[dimension.code]]
+code = "positive"
+definition = "Pleasant feeling or favourable judgement."
+
+[[dimension.code]]
+code = "negative"
+definition = "Unpleasant feeling or unfavourable judgement."
+
+[[dimension.code]]
+code = "mixed"
+definition = "Both in one span that cannot be split: bittersweet, \"scary but exciting\"."
+
+[[dimension.code]]
+code = "neutral"
+definition = "Neither: plain surprise, curiosity."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "intensity"
+type = "single"
+label = "Intensity"
+question = "How strong is the expression?"
+
+[[dimension.code]]
+code = "mild"
+definition = "Unmarked or moderate: liked, a bit worried, useful, annoying."
+
+[[dimension.code]]
+code = "strong"
+definition = "Marked by an intensifier, an extreme word or emphasis: love, terrified, life-changing, furious, useless."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "category"
+type = "single"
+label = "Emotion category"
+question = "For an `emotion` span, which emotion?"
+rules = "Use `not-emotion` for every `evaluation` span. Groups for analysis are given in each definition."
+
+[[dimension.code]]
+code = "not-emotion"
+definition = "The span's kind is `evaluation`."
+
+[[dimension.code]]
+code = "joy"
+definition = "Happiness, delight, fun, pride, satisfaction. Group: positive."
+
+[[dimension.code]]
+code = "gratitude"
+definition = "Thankfulness for something received, beyond ritual thanks. Group: positive."
+
+[[dimension.code]]
+code = "admiration"
+definition = "Awe, amazement, being impressed. Group: positive."
+
+[[dimension.code]]
+code = "relief"
+definition = "A burden or worry lifted. Group: positive."
+
+[[dimension.code]]
+code = "hope"
+definition = "Hope, excitement or optimism about something to come. Group: positive."
+
+[[dimension.code]]
+code = "affection"
+definition = "Fondness, attachment, feeling close, feeling understood or cared for. Group: positive."
+
+[[dimension.code]]
+code = "anger"
+definition = "Anger, frustration, annoyance, resentment, feeling betrayed. Group: anger."
+
+[[dimension.code]]
+code = "fear"
+definition = "Fear, anxiety, worry, dread. Group: fear."
+
+[[dimension.code]]
+code = "unease"
+definition = "Discomfort, creepiness, distrust, disgust, feeling watched or judged. Group: unease."
+
+[[dimension.code]]
+code = "sadness"
+definition = "Sadness, loss, grief, loneliness, disappointment, hopelessness. Group: sadness."
+
+[[dimension.code]]
+code = "guilt"
+definition = "Guilt, shame, embarrassment. Group: self-conscious."
+
+[[dimension.code]]
+code = "surprise"
+definition = "Surprise or curiosity without clear valence. Group: surprise."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "aspect"
+type = "single"
+label = "Evaluation aspect"
+question = "For an `evaluation` span, what is judged?"
+rules = "Use `not-evaluation` for every `emotion` span."
+
+[[dimension.code]]
+code = "not-evaluation"
+definition = "The span's kind is `emotion`."
+
+[[dimension.code]]
+code = "competence"
+definition = "Quality of work: accuracy, speed, reliability, usefulness, errors, following instructions."
+
+[[dimension.code]]
+code = "character"
+definition = "Manner or conduct of an AI or company: honest, safe, respectful, preachy, sycophantic, transparent."
+
+[[dimension.code]]
+code = "access"
+definition = "Price, limits, availability, fairness of access."
+
+[[dimension.code]]
+code = "impact"
+definition = "Effect on the participant's life or on society: made things better or worse."
+
+[[dimension.code]]
+code = "other"
+definition = "Any other judged aspect."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "time"
+type = "single"
+label = "Temporal status"
+question = "When does the emotion or evaluation hold?"
+
+[[dimension.code]]
+code = "now"
+definition = "Expressed as current, or about this interview."
+
+[[dimension.code]]
+code = "recalled"
+definition = "About a past episode."
+
+[[dimension.code]]
+code = "habitual"
+definition = "A standing attitude or a repeated experience."
+
+[[dimension.code]]
+code = "anticipated"
+definition = "About something expected, feared or hoped for, or a hypothetical."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "polarity"
+type = "single"
+label = "Polarity"
+question = "Is the emotion or evaluation affirmed?"
+
+[[dimension.code]]
+code = "affirmed"
+definition = "Stated as held."
+
+[[dimension.code]]
+code = "negated"
+definition = "Stated as not held: \"I'm not afraid of it\"."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "flags"
+type = "multi"
+label = "Flags"
+question = "Features worth tracking."
+
+[[dimension.code]]
+code = "prompted"
+definition = "The span answers an interviewer question that asked for that valence (a time AI made something better or worse, a hope, a worry)."
+
+[[dimension.code]]
+code = "mirrors-interviewer"
+definition = "The span repeats an emotion or evaluation word from the interviewer's preceding turn."
+
+[[dimension.code]]
+code = "relational"
+definition = "The span's wording casts the target AI in a social relation or gives it a mind (\"it's like a friend to me\", \"I feel understood by it\"). Used to compute positivity with and without such spans."
+
+[[dimension.code]]
+code = "low-confidence"
+definition = "The coder is unsure of the kind, target or valence."

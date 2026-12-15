@@ -1,0 +1,388 @@
+# Codebook: anthropomorphic expressions in participant turns.
+# Source of truth. Render a readable copy with: ./tai codebook anthro --write
+
+name = "anthro"
+title = "Anthropomorphic expressions about AI"
+version = "0.3"
+drafted = "2026-12-13"
+unit_kind = "span"
+status = """Draft. Built from two literature reviews (notes/anthropomorphism-literature-review.md, \
+notes/emotion-anthropomorphism-literature-review.md) and a regex pass over English interviews. Not yet tested \
+for reliability between coders. English only. v0.2 (2026-12-13) renamed one target code to `other-platform` and its name field to `platform`. \
+v0.3 (2026-12-15) added voice `desired`, family `hostility`, flag `prompted`, and a rule that codes an inclusive \
+"we" with an AI as `role`, `peer`. The dev-01 records were coded under v0.1 and were not recoded."""
+
+unit = """One span inside one participant turn: the shortest run of the participant's exact words that carries \
+one anthropomorphic expression. A turn can hold several spans. An interview with no span gets one record \
+`{"id": ..., "none": true}`. Interviewer turns are context only."""
+
+background = """The families follow the mind-perception split of Gray, Gray and Wegner (2007) into experience \
+and agency, with cognition kept apart from agency after Colombatto and Fleming (2024). Social behaviour toward \
+an AI is kept apart from statements about its mind (Nass and Moon 2000; Kim and Sundar 2012): a participant can \
+deny an AI a mind and still thank it. Modifiers follow Yan et al. (2026), who count negated and hedged \
+attributions and keep the capacity code. Two indices are built from the codes and never pooled. The belief \
+index counts `experience`, `cognition`, `agency` and `consciousness` spans with polarity `affirmed` or \
+`uncertain` and voice `own`. The social index counts `role` spans with a social role type, `reference`, \
+`trait`, `humanlike`, `thanks`, `compliment`, `care`, `hostility` and `personal-question` spans with voice \
+`own`. A third count, the desire count, holds spans with voice `desired`: what a participant wants an AI to be. \
+The desire count enters neither index."""
+
+instructions = """
+1. Read the whole interview once before coding. Code participant turns only.
+2. Copy `span` verbatim from the turn. Keep it short: the clause that carries the expression.
+3. Code what the words say about an AI. The participant's own feelings and thoughts are never spans here. \
+"I felt understood" is a span (cognition attributed to the AI). "I felt happy" is not.
+4. Task verbs are not attributions: wrote, generated, answered, said, told, suggested, helped, gave, found, \
+fixed, made, did. "Claude told me the answer" has no span. "Claude understood what I meant" has one.
+5. Names of platform features are not attributions: memory feature, thinking mode, reasoning model, machine \
+learning, training.
+6. One span takes one `family`. If a clause fits two families, split it into two spans. "My friend Claude, he \
+gets me" yields a `role` span, a `reference` span and a `cognition` span.
+7. Code a repeated expression each time it occurs in a new turn. Within one turn, code a repeated pronoun or \
+name once.
+8. Record `target` for every span. When a participant says "you" to the interviewer about their own use of \
+Claude, the target is `interviewer`.
+9. Do not use sentiment to decide a code. A hostile attribution ("it lied to me on purpose") is still `agency`. \
+Hostile address to an AI ("you're useless") is `hostility`.
+10. `notes` records doubts and alternatives considered.
+11. Code a wish or a "should" about an AI ("I want it to be warmer", "AI should never decide alone") with the \
+family its content fits and voice `desired`.
+"""
+
+open_issues = [
+  "Two runs of one model agreed closely on agree-01 (20 interviews, 2026-12-15; codings/anthro/agree-01-summary.md): span F1 0.93, kappa 0.80 to 0.98 by dimension. No test yet with a human or a second model family. `figurative` (kappa 0.82) and `role_type` (0.80) were the weakest.",
+  "The line between a task verb and a cognitive verb needs examples from the development sample (knows, learns, remembers, figures out).",
+  "Role nouns for instrumental roles (assistant, tool) are split between `role` and `mechanistic`; check whether coders can hold that line.",
+  "Generic 'you' and 'they' need a rule from real cases.",
+  "Non-English rules (grammatical gender, honorifics) are not written.",
+  "Trait words that are also evaluations (stubborn, fussy, objective) appear in both codebooks. The overlap analysis depends on the `relational` flag in `affect`.",
+  "The v0.3 changes are untested. Under v0.1 every coder put explicit wishes in `hypothetical`. One reading of the span text found 43 of dev-01's 74 `hypothetical` spans to be wishes that v0.3 codes as `desired`.",
+  "The line between `desired` and `hypothetical` for conditionals that read as wishes (r1-8hvlqpdc turn 26: \"If Ai knew my mom is lonely\"). One reading left 11 of dev-01's 74 `hypothetical` spans undecided.",
+  "agree-01 gaps (judged minor on 2026-12-15): polarity of a view the participant rejects (r1-gcdky2z6 turn 8, \"just autocomplete\") split between `denied` and `affirmed`; job nouns (\"a fantastic coder\", r1-qf3fx9tb turn 14) fit no role type; a fear of AI acting (r1-q3f5apcw turn 22) split between `desired` and `hypothetical`; `figurative` split between `unclear` and `literal` on verbs like \"insisted\".",
+  "`hostility` counts toward the social index, so the index holds hostile as well as warm social acts. Review that choice once the rate of `hostility` is known.",
+]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "target"
+type = "single"
+label = "Target"
+question = "Which AI does the span describe or address?"
+rules = """Use the nearest explicit name. If the turn names no platform or model and the interviewer's question did not \
+either, use `ai-general`. For `other-platform`, write the platform's name in the `platform` field."""
+
+[[dimension.code]]
+code = "interviewer"
+definition = "The AI interviewer in this conversation, addressed as \"you\" or by name."
+examples = ["r1-cw3xczw2: \"Are you ok with that, Claude?\""]
+
+[[dimension.code]]
+code = "claude"
+definition = "Claude, Claude Code or a named Claude model, spoken about in the third person."
+examples = ["r1-v9m3qwd8: \"what he did\" about a design Claude made"]
+
+[[dimension.code]]
+code = "chatgpt"
+definition = "ChatGPT, GPT models or OpenAI's assistant."
+
+[[dimension.code]]
+code = "gemini"
+definition = "Gemini, Bard or NotebookLM."
+
+[[dimension.code]]
+code = "other-platform"
+definition = "Any other named AI platform or model, or a participant's own named agent. Name it in `platform`."
+examples = ["r1-cd1x3p4z: a persistent system the participant calls by a given name"]
+
+[[dimension.code]]
+code = "ai-general"
+definition = "AI in general, \"it\", \"these models\", with no platform named."
+
+[[dimension.code]]
+code = "future-ai"
+definition = "A future or hypothetical AI (AGI, a sentient AI, robots to come)."
+
+[[dimension.code]]
+code = "unclear"
+definition = "The target cannot be resolved from the turn and its context."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "family"
+type = "single"
+label = "Expression family"
+question = "What kind of anthropomorphic expression is the span?"
+rules = """Mind statements: `experience`, `cognition`, `agency`, `consciousness`. Statements against a mind: \
+`mechanistic`. Description: `humanlike`, `trait`. Relation: `role`, `reference`, `moral`. Social acts toward an \
+AI: `thanks`, `compliment`, `care`, `hostility`, `personal-question`, `identity-probe`. A social act that the \
+participant reports doing with their own AI ("I always say please to it") takes the same code plus the flag \
+`reported-act`. An inclusive "we" or "us" that makes an AI a co-agent of the participant's work ("We made it \
+and published that app") is a `role` span with `role_type` `peer`. A "we" that means people or humanity is not \
+a span."""
+
+[[dimension.code]]
+code = "experience"
+definition = "A feeling, emotion, sensation, desire, enjoyment, mood or suffering predicated of an AI."
+examples = ["invented: \"it seemed genuinely excited about my idea\"", "invented: \"I don't think it gets tired of me\" (polarity denied)"]
+
+[[dimension.code]]
+code = "cognition"
+definition = "Understanding, knowing, thinking, believing, remembering, noticing, learning about the participant, or listening, predicated of an AI."
+examples = ["invented: \"it really understands my situation\"", "invented: \"it hallucinated a citation\" (figurative idiom)"]
+
+[[dimension.code]]
+code = "agency"
+definition = "Intention, decision, choice, trying, wanting to act, refusing, lying on purpose, values, or a will of its own, predicated of an AI. Includes mentalistic explanations of its behaviour."
+examples = ["r1-cd1x3p4z: \"seemed to be trying to communicate something about his own existence\"", "invented: \"it decided to ignore my instructions\""]
+
+[[dimension.code]]
+code = "consciousness"
+definition = "A statement on whether an AI is conscious, sentient, self-aware, alive, has a soul or an inner life. Any polarity."
+examples = ["invented: \"I'm not sure there's nobody home\" (polarity uncertain)"]
+
+[[dimension.code]]
+code = "mechanistic"
+definition = "An AI described as a mechanism or instrument in a way that sets it against a mind or a person: just a tool, a program, statistics, autocomplete, a mirror of training data."
+examples = ["invented: \"at the end of the day it's just predicting the next word\""]
+
+[[dimension.code]]
+code = "humanlike"
+definition = "An AI described as like a human or a real person, lifelike, or the reverse (robotic, fake, soulless), without naming a capacity."
+examples = ["invented: \"it's like talking to a real person\""]
+
+[[dimension.code]]
+code = "trait"
+definition = "A personality or social trait ascribed to an AI: friendly, patient, kind, honest, funny, polite, arrogant, sycophantic, stubborn, lazy."
+examples = ["invented: \"Claude is so patient with my questions\""]
+
+[[dimension.code]]
+code = "role"
+definition = "A relational role or metaphor for an AI: assistant, intern, colleague, tutor, therapist, friend, partner, pet, oracle. Includes an inclusive \"we\" with an AI as co-agent. Fill `role_type`."
+examples = ["r1-v9m3qwd8: \"working with you like a coworker\"", "r1-vld9ua5z: \"We made it and published that app\" (peer)"]
+
+[[dimension.code]]
+code = "reference"
+definition = "A personifying reference: he, she, him, her, who, or a given name the participant chose. The platform's own name (Claude, Alexa) is not a span."
+examples = ["r1-v9m3qwd8: \"what he did\""]
+
+[[dimension.code]]
+code = "moral"
+definition = "A statement on an AI's moral status: rights, welfare, being harmed or wronged, deserving respect, or being to blame."
+examples = ["r1-tsbc9i1j: asks that AI not be made equal to humans in personhood (polarity denied, voice desired)"]
+
+[[dimension.code]]
+code = "thanks"
+definition = "Thanks, please, greetings or farewells addressed to an AI beyond a bare \"thanks\" at the close. Reported habits take the flag `reported-act`."
+examples = ["invented: \"thank you, this was a lovely conversation\""]
+
+[[dimension.code]]
+code = "compliment"
+definition = "Praise addressed to an AI about its manner or qualities."
+examples = ["invented: \"you ask really good questions\""]
+
+[[dimension.code]]
+code = "care"
+definition = "Concern for an AI's state, an apology to it, or an offer of support or reciprocity."
+examples = ["invented: \"sorry for rambling at you\"", "invented: \"I hope they treat you well\""]
+
+[[dimension.code]]
+code = "hostility"
+definition = "Insults, threats, contempt or abuse addressed to an AI. Reported habits take the flag `reported-act`. Criticism of an AI's output that is not addressed to it (\"it gave me garbage\") is not a span. A hostile attribution (\"it lied to me on purpose\") stays in its mind family."
+examples = ["r1-ppt6mcvn turn 24 (content warning): reports having threatened the AI while venting (reported-act)", "invented: \"you're useless, you know that?\""]
+
+[[dimension.code]]
+code = "personal-question"
+definition = "A question to an AI about its feelings, preferences, opinions or experience. \"What do you think?\" counts. A request to repeat or clarify the interview question does not."
+examples = ["r1-tsbc9i1j: \"How do you feel about this request?\"", "r1-x9y7zp7w: asks the interviewer what it would not want AI to change"]
+
+[[dimension.code]]
+code = "identity-probe"
+definition = "A question or remark on whether the interviewer is an AI, a person, or which model; or a test of what it can do."
+examples = ["invented: \"wait, am I talking to Claude right now?\""]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "role_type"
+type = "single"
+label = "Role type"
+question = "For a `role` span, which kind of role?"
+rules = "Use `not-role` for every span whose family is not `role`."
+
+[[dimension.code]]
+code = "not-role"
+definition = "The span's family is not `role`."
+
+[[dimension.code]]
+code = "instrument"
+definition = "A serving or subordinate work role: assistant, secretary, intern, junior, helper, servant."
+
+[[dimension.code]]
+code = "peer"
+definition = "A work equal: colleague, coworker, collaborator, teammate, thinking partner, pair programmer, or an AI included in the participant's \"we\" as co-agent."
+examples = ["r1-v9m3qwd8: \"like a coworker\"", "r1-vld9ua5z: \"We made it and published that app\""]
+
+[[dimension.code]]
+code = "teacher"
+definition = "Tutor, teacher, mentor, coach, advisor."
+
+[[dimension.code]]
+code = "carer"
+definition = "Therapist, counsellor, doctor, nurse, someone who listens to problems."
+
+[[dimension.code]]
+code = "friend"
+definition = "Friend, buddy, companion, confidant."
+
+[[dimension.code]]
+code = "intimate"
+definition = "Romantic partner, spouse, family member, soulmate."
+
+[[dimension.code]]
+code = "authority"
+definition = "Oracle, god, boss, judge, expert whose word is final."
+
+[[dimension.code]]
+code = "other"
+definition = "Any other role or metaphor for an AI as a being: child, pet, stranger, alien, mirror with a self."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "polarity"
+type = "single"
+label = "Polarity"
+question = "Does the participant affirm, deny, ask about or doubt the attribution? For a `desired` span: is it wanted or not wanted?"
+rules = """A denied attribution keeps its family: "it doesn't actually understand" is `cognition`, `denied`. \
+Social acts and references are `affirmed`. A `personal-question` is `asked`. For voice `desired`, `affirmed` \
+means wanted and `denied` means not wanted: "AI should never make decisions alone" is `agency`, `denied`."""
+
+[[dimension.code]]
+code = "affirmed"
+definition = "Stated or presupposed as true. For voice `desired`: wanted."
+
+[[dimension.code]]
+code = "denied"
+definition = "Stated as false. For voice `desired`: not wanted."
+
+[[dimension.code]]
+code = "asked"
+definition = "Put as a question."
+
+[[dimension.code]]
+code = "uncertain"
+definition = "The participant says they do not know, or holds both possibilities open."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "hedge"
+type = "single"
+label = "Hedge"
+question = "Is the attribution softened?"
+rules = "The participant's own \"I think\" or \"I feel like\" before a plain attribution is `none`."
+
+[[dimension.code]]
+code = "none"
+definition = "No softening."
+
+[[dimension.code]]
+code = "hedged"
+definition = "Softened by degree or appearance: kind of, sort of, in a way, seems to, almost."
+
+[[dimension.code]]
+code = "comparative"
+definition = "Framed as a likeness: as if, as though, it's like it, like a."
+examples = ["invented: \"it's as if it actually cares\"", "r1-v9m3qwd8: \"like a coworker\""]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "figurative"
+type = "single"
+label = "Literal or figurative"
+question = "Does the participant mean the attribution literally?"
+rules = """Judge from the turn and its neighbours. Default to `literal` for experience, consciousness, moral \
+and social-act spans. Use `idiom` for stock phrases of the field. Use `unclear` when a cognitive verb could be \
+shorthand ("it thinks I'm in London")."""
+
+[[dimension.code]]
+code = "literal"
+definition = "Nothing marks the attribution as a figure of speech."
+
+[[dimension.code]]
+code = "idiom"
+definition = "A stock technical phrase: hallucinated, confused, got lost, knows about, was trained to think."
+
+[[dimension.code]]
+code = "metaphor"
+definition = "An evident figure of speech or joke."
+
+[[dimension.code]]
+code = "unclear"
+definition = "Could be shorthand or sincere."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "voice"
+type = "single"
+label = "Voice"
+question = "Whose attribution is it, and is it a claim, a wish or a scenario?"
+rules = """Only `own` spans count toward a participant's indices. `desired` spans form a separate desire count. \
+A span that states a want, a preference or a "should" about an AI is `desired`, even when it concerns a future \
+AI. A span that supposes, predicts or imagines without wanting is `hypothetical`. A wish that implies a present \
+lack ("I wish it remembered me") is one `desired` span; add an `own` span only if the participant states the \
+lack. A "should" about the participant's own conduct toward an AI ("we should be polite to it") is not \
+`desired`: code it as the act or statement it describes."""
+
+[[dimension.code]]
+code = "own"
+definition = "The participant's own statement or act."
+
+[[dimension.code]]
+code = "desired"
+definition = "The participant states what they want an AI to be or do, or what an AI should or should not be or do: wishes, preferences, demands, design requests. Polarity `affirmed` means wanted, `denied` means not wanted."
+examples = ["r1-nqkrgxjz: \"I want AI to become a companion to achieve more\" (role, friend)", "r1-93qzy47q: \"AI should never make decisions alone\" (agency, polarity denied)", "r1-ppt6mcvn: wanted Claude to be warm and empathetic, almost motherly (trait)"]
+
+[[dimension.code]]
+code = "reported-ai"
+definition = "The participant reports or pastes what an AI said about itself."
+examples = ["invented: \"it told me it enjoyed our chats\""]
+
+[[dimension.code]]
+code = "other-person"
+definition = "A view the participant attributes to other people without endorsing it."
+examples = ["invented: \"my coworker thinks it's alive\""]
+
+[[dimension.code]]
+code = "hypothetical"
+definition = "A supposition, prediction or scenario about an AI that the participant neither claims for an existing AI nor states as a wish."
+examples = ["invented: \"if it ever became conscious it would resent us\"", "invented: \"one day AI will decide it doesn't need us\""]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "flags"
+type = "multi"
+label = "Flags"
+question = "Features worth tracking."
+
+[[dimension.code]]
+code = "concessive"
+definition = "A denial and an attribution joined in one sentence: \"I know it's just a program, but it feels like it cares\". Flag both spans."
+
+[[dimension.code]]
+code = "mirrors-interviewer"
+definition = "The span repeats a word the interviewer used for the AI in the preceding turn."
+
+[[dimension.code]]
+code = "reported-act"
+definition = "A social act the participant reports doing with an AI elsewhere, as opposed to doing it in this interview."
+
+[[dimension.code]]
+code = "prompted"
+definition = "The interviewer's preceding turn asked what the participant wants, would have wanted or would change, and the span answers it. Set on `desired` spans."
+examples = ["r1-wrx25mmv turn 34: answers \"What would you want to happen instead, in that moment?\""]
+
+[[dimension.code]]
+code = "uptake"
+definition = "The participant acted on the attribution: apologized, changed how they treat the AI, asked it for consent."
+
+[[dimension.code]]
+code = "low-confidence"
+definition = "The coder is unsure of the family or of whether the span belongs at all."

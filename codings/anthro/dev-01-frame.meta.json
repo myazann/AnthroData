@@ -1,0 +1,12 @@
+{
+ "codebook": "anthro@0.1",
+ "frame": "whole interviews, all turns",
+ "frame_size": 93372,
+ "excluded": 17,
+ "seed": "dev01",
+ "n": 100,
+ "filters": "language en",
+ "drawn_at": "2026-12-13 18:45:17",
+ "order": "hash(id || ':' || seed), excluded ids removed, first n kept",
+ "exclude_file": "codings/anthro/dev-ids.txt"
+}

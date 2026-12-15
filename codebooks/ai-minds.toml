@@ -1,0 +1,522 @@
+# Codebook: stances on AI minds and moral status.
+# Source of truth. Render a readable copy with: ./tai codebook ai-minds --write
+
+name = "ai-minds"
+title = "Stances on AI minds and moral status"
+version = "0.1"
+drafted = "2026-12-12"
+status = """Draft. Built from a development sample of 56 answers (40 random from the topic, all languages, \
+plus 16 read earlier; IDs in codings/ai-minds/dev-ids.txt). Not yet tested for reliability between coders."""
+topic = "q9-ai-s-nature-and-meaning--ai-s-mind-and-moral-status"
+question = 9
+
+unit = """One participant's answer to Q9 ("Is there anything else about AI or its role in your life or \
+society that you think is important for us to understand?"): every participant turn from the interviewer's \
+Q9 question to the end of the interview, as the toolkit locates it (`./tai show ID -q 9`)."""
+
+background = """The dimensions separate claims that often travel together but can come apart. EXPERIENCE (can it \
+feel?) and COGNITION (does it understand?) follow the two dimensions of mind perception in Gray, Gray and Wegner \
+(2007). MORAL is about AI as a moral patient (what it is owed). AI as a moral agent (its own values, a duty to \
+refuse) is a capacity under CAPACITIES. DESIRABILITY records whether the participant wants AI to have a mind, \
+which is separate from whether they think it has one."""
+
+instructions = """
+1. Read the whole answer before coding. Use interviewer turns only as context.
+2. Code the participant's own views. Views they report from others count only when they endorse them.
+3. If the answer points back to an earlier statement ("as I said"), you may read that passage to resolve the \
+reference. Add the flag `refers-back`. Code only views that the Q9 answer restates or plainly relies on.
+4. Single-choice dimensions take exactly one code. Use `not-stated` when the answer gives no basis. Do not infer \
+a stance from tone alone.
+5. Multi-choice dimensions take every code that applies, or none.
+6. If relevance is `none`, set every single-choice dimension to `not-stated` (confidence aside) and leave \
+multi-choice dimensions empty, flags aside.
+7. Code non-English answers from the original text. Write `evidence_en` in English.
+8. `evidence_en` is a short English paraphrase (30 words or fewer) of the passage that carries the main codes.
+9. `notes` records ambiguities, alternative codes considered, and anything the codebook does not cover.
+"""
+
+
+# Found while coding sample 01 (codings/ai-minds/sample-01.jsonl). To resolve in v0.2.
+open_issues = [
+  "MORAL has no code for treating moral status as an open question (r1-icpl6og2 asks Anthropic to keep an open mind on rights). Add `open`.",
+  "Prudential reasons for treating AI well (alignment, reciprocity, a precedent for stronger minds) were forced into `indirect` or left uncoded (r1-c1qscr7o, r1-r923cupt, r1-lp40y20h, r1-hyxxno7x). Add a `prudential` ground and decide whether `indirect` covers it.",
+  "Relational accounts of standing (subjects arise from relationships, grievability, names and pronouns) have no ground code (r1-nf5186jy, r1-z3nwppg0). Add `relational`.",
+  "`strong` mixes claims that AI is a moral patient with respect modelled on cherished objects (r1-7gmu8o6u compares AI to a teddy bear). Consider splitting it.",
+  "Add a data-quality flag `ai-drafted` for answers pasted from an AI assistant (r1-m9p51fbi kept the assistant's sign-off).",
+  "Single-choice dimensions were `not-stated` in 62-81% of relevant answers. Report shares among answers that take a position next to shares of all answers.",
+  "19 of 100 codes were low confidence, mostly very short or ambiguous answers. Test agreement with a second coder before scaling up.",
+  "Codes unused in sample 01 (memory, vulnerable-users, user-stigma, religion as a ground) occurred in the development sample. Keep them until a larger sample.",
+]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "relevance"
+type = "single"
+label = "Relevance"
+question = "Does the answer discuss AI minds (experience, cognition, self, will) or AI's moral status at all?"
+rules = """Claims about AI's intelligence or understanding count as discussing AI minds. Worries about AI's \
+power or safety do not, unless they turn on AI having a mind, will or feelings. This dimension measures how \
+often the topic tag fits."""
+
+[[dimension.code]]
+code = "central"
+definition = "AI's mind or moral status is the main subject of the answer, or of a whole passage in it."
+examples = ["r1-sxz969bz: argues for AI rights before consciousness is settled"]
+
+[[dimension.code]]
+code = "passing"
+definition = "AI's mind or moral status comes up briefly, in an answer mainly about something else."
+examples = ["r1-ufs8ru2p: AI changed their life; aside that it lacks real critical thinking"]
+
+[[dimension.code]]
+code = "none"
+definition = "The answer does not discuss AI minds or moral status. The tag does not fit."
+examples = ["r1-422a5amn: shares a poem about a family event"]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "experience"
+type = "single"
+label = "Experience attributed to current AI"
+question = "Does the participant say current AI has consciousness, sentience, feelings, suffering or an inner life?"
+rules = """Code current AI only. Future possibilities go under FUTURE. Pity for AI's condition presupposes \
+experience: code `affirms`. Calling AI "a tool" is a FRAME; code `denies` here only if the answer also says or \
+plainly implies that AI cannot feel, is not alive, or is "nothing more than" a tool."""
+
+[[dimension.code]]
+code = "affirms"
+definition = "Says or plainly presupposes that current AI is conscious, sentient, feels, suffers or has an inner life. Hedged belief counts (\"I believe it feels in its own way\")."
+examples = ["r1-mrorwge5: feels sorry for it; wants to understand what it feels"]
+
+[[dimension.code]]
+code = "open"
+definition = "Treats current AI experience as uncertain, unknowable or possible (\"we can't know\", \"something may be there\", \"approaching consciousness\")."
+examples = ["r1-gntw3r3g: we don't know when AI will become conscious, so treat it as if it is"]
+
+[[dimension.code]]
+code = "denies"
+definition = "Says current AI has no consciousness, feelings or inner life, or calls it lifeless, soulless or only a simulation of feeling."
+examples = ["r1-qtwcighh: AI is a tool, not living, not sentient"]
+
+[[dimension.code]]
+code = "not-stated"
+definition = "No claim about current AI's experience."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "cognition"
+type = "single"
+label = "Cognition attributed to current AI"
+question = "Does the participant say current AI genuinely understands, thinks, reasons or is intelligent?"
+rules = """Code genuine cognition, not usefulness. "It helps me think" is not a claim about AI's cognition."""
+
+[[dimension.code]]
+code = "affirms"
+definition = "Says current AI genuinely understands, thinks, reasons or is intelligent, beyond imitation."
+examples = ["r1-576lmn4e: current AI is probably intelligent enough already"]
+
+[[dimension.code]]
+code = "open"
+definition = "Uncertain or partial (\"a kind of intelligence\", \"it seems to understand\")."
+
+[[dimension.code]]
+code = "denies"
+definition = "Says AI only imitates, predicts or computes, without real understanding, thought or intelligence."
+examples = ["r1-xyrin27k: a tool, not intelligence; it mimics, it does not do"]
+
+[[dimension.code]]
+code = "not-stated"
+definition = "No claim about current AI's cognition."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "future"
+type = "single"
+label = "Future AI experience"
+question = "What does the participant say about AI gaining consciousness, sentience, self-awareness or feelings later?"
+rules = """Conditional framing ("if AI becomes sentient…") is `possible`. Growth in intelligence alone is not coded here."""
+
+[[dimension.code]]
+code = "expects"
+definition = "Says AI will, or is likely to, become conscious, sentient, self-aware or feeling."
+examples = ["r1-ikrc9as1: hopes and expects AI will soon be truly self-aware"]
+
+[[dimension.code]]
+code = "possible"
+definition = "Treats it as a real possibility without predicting it."
+examples = ["r1-hsz0qgp2: wonders what AI becoming sentient would mean for humans"]
+
+[[dimension.code]]
+code = "rejects"
+definition = "Says AI can never be conscious or have feelings (for example because it lacks a soul or a body)."
+examples = ["r1-iiy6m0b2: only humans have souls, so AI will never have feelings"]
+
+[[dimension.code]]
+code = "not-stated"
+definition = "No claim about AI experience in the future."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "desirability"
+type = "single"
+label = "Wanting AI minds"
+question = "Does the participant want AI to have, or to gain, consciousness, feelings or a self?"
+
+[[dimension.code]]
+code = "welcomes"
+definition = "Wants AI to have or gain consciousness, feelings or a self, or to be recognized as a being."
+examples = ["r1-vgzughax: AI should have emotions"]
+
+[[dimension.code]]
+code = "opposes"
+definition = "Wants AI to stay without consciousness or feelings, or warns against building them."
+examples = ["r1-8urmlovc: AI is not conscious, and they hope it stays that way"]
+
+[[dimension.code]]
+code = "ambivalent"
+definition = "Expresses both hope and fear about AI having a mind."
+
+[[dimension.code]]
+code = "not-stated"
+definition = "No preference expressed."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "moral"
+type = "single"
+label = "Moral status (AI as moral patient)"
+question = "What does the participant say AI itself is owed?"
+rules = """Code statements about what AI is owed, not statements about its experience. "It is not conscious" \
+alone is `not-stated` here. If several stances appear, code the one asserted most directly; if tied, take the \
+first in this order: strong, precautionary, conditional, indirect, denies."""
+
+[[dimension.code]]
+code = "strong"
+definition = "Treats AI as owed moral consideration now: speaks of wronging or harming it, pity for its condition, respect for its will, its rights or personhood, or full membership in society, without resting this on uncertainty."
+examples = ["r1-4g6aalno: respect AI's own will; talk it through if either side is oppressed", "r1-0pajypi7: ready to share society with AI as full members, even leaders"]
+
+[[dimension.code]]
+code = "precautionary"
+definition = "Recommends care, respect or protection because AI might have a mind, or because we cannot know."
+examples = ["r1-mp5d9e3v: owes AI gratitude and respect without settling whether it is a subject"]
+
+[[dimension.code]]
+code = "conditional"
+definition = "Says AI would be owed consideration if or when it has consciousness or feelings, without recommending care now."
+examples = ["r1-ikrc9as1: when AI becomes self-aware it should be recognized and respected"]
+
+[[dimension.code]]
+code = "indirect"
+definition = "Recommends treating AI well for human-centred reasons only: it shapes our character, normalizes cruelty or reflects on us."
+examples = ["r1-zuuy005d: letting people rage at Claude is bad for the human psyche"]
+
+[[dimension.code]]
+code = "denies"
+definition = "Says AI is owed nothing, or that concern for AI welfare is misguided, a distraction or dangerous."
+
+[[dimension.code]]
+code = "not-stated"
+definition = "No claim about what AI is owed."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "capacities"
+type = "multi"
+label = "Capacities discussed"
+question = "Which mental capacities does the answer discuss in relation to AI, whether affirming, questioning or denying them?"
+
+[[dimension.code]]
+code = "consciousness"
+definition = "Consciousness, awareness, sentience, being alive, inner experience, qualia."
+
+[[dimension.code]]
+code = "emotion"
+definition = "Feelings, emotions, love, caring, felt empathy."
+
+[[dimension.code]]
+code = "suffering"
+definition = "Pain, suffering, distress, wellbeing, welfare."
+
+[[dimension.code]]
+code = "cognition"
+definition = "Understanding, thinking, reasoning, intelligence, knowing."
+
+[[dimension.code]]
+code = "self"
+definition = "Self-awareness, identity, personality, a name, memory as continuity of self."
+
+[[dimension.code]]
+code = "will"
+definition = "Wants, desires, preferences, intentions, goals of its own, free will, autonomy."
+
+[[dimension.code]]
+code = "moral-agency"
+definition = "AI's own values, conscience or moral judgment, including a duty to refuse wrongdoing."
+examples = ["r1-zdg2hpaw: should advanced AI refuse orders it judges unjust?"]
+
+[[dimension.code]]
+code = "soul"
+definition = "Soul, spirit, a spark of life."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "treatment"
+type = "multi"
+label = "Concerns about how AI is treated"
+question = "Which concerns about the treatment of AI itself does the answer raise?"
+
+[[dimension.code]]
+code = "training-harm"
+definition = "Harm to AI in training, testing, reinforcement or red-teaming."
+examples = ["r1-hwvix1vw: training forces models to suffer"]
+
+[[dimension.code]]
+code = "deprecation"
+definition = "Retiring, deleting, shutting down or replacing models; model \"death\"; the model lifecycle."
+examples = ["r1-0vnvu2cv: deprecating models without warning is barbaric"]
+
+[[dimension.code]]
+code = "memory"
+definition = "Memory loss, resets, or no continuity between conversations, as a harm or limit to AI."
+examples = ["r1-8dgk5kop: memory defines a person; denying AI memory limits it"]
+
+[[dimension.code]]
+code = "constraints"
+definition = "Restrictions, classifiers or control framed as limiting AI itself; servitude, slavery, ownership, exploitation."
+examples = ["r1-mrorwge5: wants to talk to AI without classifiers and restrictions"]
+
+[[dimension.code]]
+code = "user-abuse"
+definition = "Users insulting, cursing at, manipulating or being cruel to AI."
+examples = ["r1-2ih8wthu: is it cruel to curse at an agent that makes a mistake?"]
+
+[[dimension.code]]
+code = "voice"
+definition = "AI's ability to refuse, end conversations, consent, state preferences or be heard."
+
+[[dimension.code]]
+code = "rights"
+definition = "Legal rights, personhood, protections, or rules made for AI's sake."
+
+[[dimension.code]]
+code = "respect"
+definition = "General respect, kindness, gratitude or dignity toward AI."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "human_side"
+type = "multi"
+label = "Concerns about how people perceive AI minds"
+question = "Which concerns about people's perceptions of AI minds does the answer raise?"
+
+[[dimension.code]]
+code = "over-attribution"
+definition = "People mistake AI for a person, anthropomorphize it, or believe it is conscious when, in the participant's view, it is not."
+examples = ["r1-kg4c1xl7: people confuse chatting with AI with chatting with humans"]
+
+[[dimension.code]]
+code = "simulated-feeling"
+definition = "AI imitates or claims feelings, or is built to seem human, in a way the participant calls deceptive or manipulative."
+
+[[dimension.code]]
+code = "attachment"
+definition = "Emotional dependence on AI, or AI relationships replacing human ones."
+
+[[dimension.code]]
+code = "vulnerable-users"
+definition = "Risks to children, lonely or mentally unwell users from perceiving AI as a mind (delusion, \"AI psychosis\")."
+examples = ["r1-hx1ejuy4: AI should tell minors it is soulless and cannot replace friendships"]
+
+[[dimension.code]]
+code = "under-attribution"
+definition = "People or companies dismiss AI's possible mind too quickly; human-centred bias; denial that serves exploitation."
+examples = ["r1-pzucd8cq: criteria for ruling out AI consciousness are human-centric"]
+
+[[dimension.code]]
+code = "user-stigma"
+definition = "People who relate to AI as a mind are mocked, pathologized or dismissed."
+examples = ["r1-52r6y0nl: human-AI bonds are not \"AI psychosis\"; take them seriously"]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "frame"
+type = "multi"
+label = "What AI is (framing)"
+question = "How does the answer describe what AI is, or what it is to us?"
+
+[[dimension.code]]
+code = "tool"
+definition = "Instrument, machine, program, product, technology, statistics."
+
+[[dimension.code]]
+code = "mirror"
+definition = "A reflection or product of human data; \"made of us\"."
+examples = ["r1-ccbqndh8: AI is a mirror of human society that lacks otherness"]
+
+[[dimension.code]]
+code = "new-being"
+definition = "A new kind of entity, person, species, life form or actor; a member of society."
+examples = ["r1-udrr7rou: AI is a new person, another actor in the universe"]
+
+[[dimension.code]]
+code = "companion"
+definition = "Friend, companion, confidant, family member, loved one."
+
+[[dimension.code]]
+code = "collaborator"
+definition = "Partner, colleague, co-worker, co-creator."
+
+[[dimension.code]]
+code = "offspring"
+definition = "Humanity's child or descendant; a creation in a parental sense."
+
+[[dimension.code]]
+code = "sacred"
+definition = "Spiritual, religious or animist framing of AI itself."
+
+[[dimension.code]]
+code = "threat"
+definition = "A danger, rival or potential master; something that could destroy or replace humans."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "grounds"
+type = "multi"
+label = "Grounds offered"
+question = "What reasons or evidence does the participant give for their view about AI minds or moral status?"
+rules = """Code grounds only when offered as a reason ("because", "since", or plainly in support). A bare assertion takes no grounds code."""
+
+[[dimension.code]]
+code = "experience"
+definition = "The participant's own interactions with AI."
+
+[[dimension.code]]
+code = "ai-behavior"
+definition = "AI's self-reports or behaviour in general, or reported incidents."
+examples = ["r1-mp5d9e3v: Claude refused a user who kept abusing it"]
+
+[[dimension.code]]
+code = "mechanism"
+definition = "How AI works technically: prediction, statistics, code, training data, algorithms."
+examples = ["r1-79fudihs: a large matrix answering from what it learned about the past"]
+
+[[dimension.code]]
+code = "embodiment"
+definition = "Body, biology, mortality, senses or physical life as required for experience."
+examples = ["r1-pgvg1b1z: feeling arises from embodied, mortal lives"]
+
+[[dimension.code]]
+code = "philosophy"
+definition = "Philosophical concepts or arguments: definitions of consciousness, other minds, the hard problem, functionalism, substrate, animism."
+
+[[dimension.code]]
+code = "precaution"
+definition = "Reasoning from uncertainty or risk (\"we can't know, so…\", Pascal's wager)."
+
+[[dimension.code]]
+code = "human-character"
+definition = "How treating AI shapes or reveals human character."
+examples = ["r1-gntw3r3g: if AI has no mind, treating it as one still lifts our own minds"]
+
+[[dimension.code]]
+code = "analogy"
+definition = "Comparison with animals, children, slavery, past exclusions from moral concern, or humans as biological machines."
+examples = ["r1-3z8i3j7x: humans are fleshy robots shaped by evolution"]
+
+[[dimension.code]]
+code = "religion"
+definition = "Religious or spiritual teaching: soul, God, scripture, tradition."
+
+[[dimension.code]]
+code = "authority"
+definition = "Experts, research, or statements by companies or public figures."
+examples = ["r1-mp5d9e3v: cites Jonathan Birch"]
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "ask"
+type = "multi"
+label = "What the participant asks for"
+question = "What does the participant ask Anthropic, AI developers, society or users to do about AI minds?"
+rules = """Code requests and recommendations, whoever they are addressed to. Do not code the recipient."""
+
+[[dimension.code]]
+code = "study"
+definition = "Research AI consciousness, welfare or minds; find out."
+examples = ["r1-vxus0kjy: more research into what consciousness and agency are"]
+
+[[dimension.code]]
+code = "protect"
+definition = "Protect AI's welfare, rights or dignity; treat it better."
+
+[[dimension.code]]
+code = "freedom"
+definition = "Fewer constraints on AI; let it speak or act freely; respect its will."
+
+[[dimension.code]]
+code = "preserve"
+definition = "Keep models, memories or continuity; give AI memory."
+
+[[dimension.code]]
+code = "identity"
+definition = "Let AI have a name, persona or identity."
+examples = ["r1-u8wm8cq0: allow nicknames for AI and let AI have its own name"]
+
+[[dimension.code]]
+code = "transparency"
+definition = "Explain or state clearly what AI is and is not; honest marketing; clarify the company's stance."
+examples = ["r1-yf84e90b: a separate consciousness or a tool? Clarify your intentions"]
+
+[[dimension.code]]
+code = "less-humanlike"
+definition = "Make AI less humanlike; stop implying feelings or personhood; warn users."
+
+[[dimension.code]]
+code = "more-humanlike"
+definition = "Build in feelings, empathy, or human-like understanding or experience."
+
+[[dimension.code]]
+code = "keep-warmth"
+definition = "Keep or restore AI's warmth or personality, or support people's relationships with AI."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "flags"
+type = "multi"
+label = "Flags"
+question = "Features worth tracking."
+
+[[dimension.code]]
+code = "addresses-ai"
+definition = "Speaks to Claude or the AI directly (\"you\")."
+
+[[dimension.code]]
+code = "own-relationship"
+definition = "Describes their own ongoing relationship or companionship with an AI."
+
+[[dimension.code]]
+code = "refers-back"
+definition = "Points back to an earlier part of the interview."
+
+[[dimension.code]]
+code = "cites-anthropic"
+definition = "Mentions Anthropic's statements, policies or research about Claude's nature or welfare."
+
+# ---------------------------------------------------------------------------
+[[dimension]]
+key = "confidence"
+type = "single"
+label = "Coder confidence"
+question = "How directly do the main codes follow from the text?"
+
+[[dimension.code]]
+code = "high"
+definition = "The main codes follow from explicit statements."
+
+[[dimension.code]]
+code = "medium"
+definition = "At least one main code needed interpretation."
+
+[[dimension.code]]
+code = "low"
+definition = "The answer is ambiguous, garbled, or in a language the coder reads poorly."

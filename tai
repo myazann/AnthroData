@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Runs the toolkit with the project's Python in isolated mode (-I): no user
+# site-packages, no imports from the current directory, no PYTHON* variables.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "$DIR/.venv/bin/python" -I "$DIR/taikit/__main__.py" "$@"

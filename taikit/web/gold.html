@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold set · blind labelling</title>
+<style>
+:root {
+  color-scheme: light;
+  --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666; --hair: #e7e7e7; --axis: #c2c2c2;
+  --accent: #257de0; --accent-bg: #e3efff; --warn-ink: #8a4b00; --warn-bg: #fff4e5; --ok: #1f7a3d;
+  --chip: #f1f1f1; --bad: #b42318; --bad-bg: #fdecea;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --hair: #303030; --axis: #474747;
+    --accent: #338ced; --accent-bg: #17304f; --warn-ink: #f6c27a; --warn-bg: #2d2214; --ok: #5cc98a;
+    --chip: #262626; --bad: #ff8a80; --bad-bg: #3a1d1b;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 14px/1.5 var(--font); color: var(--ink); background: var(--plane); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:root { --top: 50px; }
+.top { display: flex; align-items: center; gap: 14px; padding: 10px 18px; background: var(--surface);
+  border-bottom: 1px solid var(--hair); position: sticky; top: 0; z-index: 5; white-space: nowrap; overflow: hidden; }
+@media (max-width: 1100px) { .top .blindnote { display: none; } }
+.top .brand { font-weight: 600; }
+.top .muted, .muted { color: var(--ink-2); }
+.top .spacer { flex: 1; }
+.status { font-size: 13px; }
+.status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+.btn { border: 1px solid var(--axis); background: var(--surface); border-radius: 6px; padding: 4px 10px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .5; cursor: default; }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100vh - var(--top)); }
+.side { border-right: 1px solid var(--hair); background: var(--surface); padding: 10px 0; position: sticky; top: var(--top);
+  height: calc(100vh - var(--top)); overflow: auto; }
+.side .item { display: flex; gap: 6px; align-items: baseline; padding: 5px 14px; cursor: pointer; font-size: 13px; }
+.side .item:hover { background: var(--chip); }
+.side .item.cur { background: var(--accent-bg); }
+.side .item .n { width: 22px; color: var(--ink-2); text-align: right; }
+.side .item .id { font-family: ui-monospace, monospace; flex: 1; }
+.side .item .done { color: var(--ok); width: 14px; }
+.side .item .cw { color: var(--warn-ink); font-size: 11px; }
+.side .prog { padding: 4px 14px 10px; font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--hair); margin-bottom: 6px; }
+main { padding: 16px 24px 80px; max-width: 900px; }
+.ivhead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.ivhead h2 { margin: 0; font-size: 18px; font-family: ui-monospace, monospace; }
+.howto { font-size: 13px; color: var(--ink-2); margin: 4px 0 14px; }
+.cwnote { background: var(--warn-bg); color: var(--warn-ink); padding: 6px 10px; border-radius: 6px; margin: 8px 0; font-size: 13px; }
+.iturn { color: var(--ink-2); font-size: 13px; white-space: pre-wrap; margin: 10px 0 4px; padding-left: 10px; border-left: 2px solid var(--hair); }
+.iturn b, .pturn .thead b { font-weight: 600; }
+.pturn { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 10px 12px; margin: 6px 0 12px; }
+.pturn.has { border-color: var(--accent); }
+.pturn .thead { font-size: 12px; color: var(--ink-2); }
+.pturn .ptext { white-space: pre-wrap; margin: 4px 0 8px; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.cgroup { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.glabel { font-size: 11px; color: var(--ink-2); margin-right: 2px; }
+.chip { border: 1px solid var(--hair); background: var(--chip); border-radius: 12px; padding: 1px 9px; font-size: 12px; }
+.chip.on { background: var(--accent-bg); border-color: var(--accent); }
+.labels { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.lrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; padding: 4px 6px; border-radius: 6px; background: var(--plane); }
+.lrow.incomplete { background: var(--bad-bg); }
+.lrow .fam { font-weight: 600; min-width: 110px; }
+.lrow select { font-size: 13px; padding: 1px 2px; border: 1px solid var(--axis); border-radius: 4px; background: var(--surface); }
+.lrow .x { border: none; background: none; color: var(--ink-2); font-size: 15px; padding: 0 4px; }
+.addnote { border: none; background: none; color: var(--ink-2); font-size: 12px; padding: 0; margin-top: 4px; }
+.note { width: 100%; margin-top: 6px; border: 1px solid var(--hair); border-radius: 6px; padding: 3px 6px; font-size: 13px;
+  background: var(--surface); resize: vertical; min-height: 26px; }
+.ratings { background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 12px 14px; margin-top: 22px; }
+.ratings h3 { margin: 0 0 8px; font-size: 15px; }
+.rq { margin: 10px 0; }
+.rq .q { font-size: 14px; margin-bottom: 4px; }
+.scale { display: flex; flex-wrap: wrap; gap: 4px; }
+.scale label { border: 1px solid var(--hair); border-radius: 6px; padding: 2px 8px; font-size: 13px; cursor: pointer; background: var(--plane); }
+.scale input { margin: 0 4px 0 0; }
+.scale label.sel { background: var(--accent-bg); border-color: var(--accent); }
+.donebar { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.err { color: var(--bad); font-size: 13px; }
+.drawer { position: fixed; top: var(--top); right: 0; width: min(440px, 100vw); height: calc(100vh - var(--top)); overflow: auto;
+  background: var(--surface); border-left: 1px solid var(--axis); padding: 14px 16px 40px; z-index: 6; display: none; font-size: 13px; }
+.drawer.open { display: block; }
+.drawer h3 { font-size: 14px; margin: 14px 0 4px; }
+.drawer .pre { white-space: pre-wrap; }
+.drawer dl { margin: 0; } .drawer dt { font-weight: 600; margin-top: 6px; } .drawer dd { margin: 0 0 0 10px; color: var(--ink-2); }
+.gate { max-width: 520px; margin: 60px auto; background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; padding: 20px 24px; }
+.gate input { border: 1px solid var(--axis); border-radius: 6px; padding: 4px 8px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="brand">Gold set <span id="sampleName"></span></span>
+  <span class="muted" id="cbName"></span>
+  <span class="muted blindnote">Blind: this page never shows the model's codes.</span>
+  <span class="spacer"></span>
+  <span class="muted" id="coderName"></span>
+  <span class="status" id="status"></span>
+  <button class="btn" id="cbBtn">Codebook</button>
+  <button class="btn" id="dlBtn" title="Download your labels as a JSON backup">Backup</button>
+</div>
+<div id="app"></div>
+<aside class="drawer" id="drawer"></aside>
+<script>
+"use strict";
+const SAMPLE = new URLSearchParams(location.search).get("sample") || "gold-01";
+const NAME_RE = /^[a-z0-9][a-z0-9-]{0,30}$/;
+const GROUPS = [
+  ["Mind", ["experience", "cognition", "agency", "consciousness"]],
+  ["Against a mind", ["mechanistic"]],
+  ["Description", ["humanlike", "trait"]],
+  ["Relation", ["role", "reference", "moral"]],
+  ["Social acts", ["thanks", "compliment", "care", "hostility", "personal-question", "identity-probe"]],
+];
+const RATINGS = [
+  ["rating_ai", "AI the participant uses, or AI in general as a tool or helper (Claude, ChatGPT, “AI”, models)", false, "AI as a tool"],
+  ["rating_society", "AI’s effects on society, work, other people and the future", true, "AI’s effects"],
+  ["rating_nonai", "Subjects other than AI: work, family, health, institutions, life", true, "non-AI subjects"],
+];
+const SCALE = [[-2, "−2 very negative"], [-1, "−1 negative"], [0, "0 mixed or neutral"], [1, "+1 positive"], [2, "+2 very positive"]];
+
+let F = null, S = { turns: {}, interviews: {}, client_ts: 0 }, cur = 0;
+let coder = localStorage.getItem("gold.coder") || "";
+let saveTimer = null;
+
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const codes = key => F.dims[key].codes.map(c => c.code);
+const defn = (key, code) => (F.dims[key].codes.find(c => c.code === code) || {}).definition || "";
+const lsKey = () => `gold.${SAMPLE}.${coder}`;
+const ivs = () => F.interviews;
+const iv = () => F.interviews[cur];
+const tkey = (id, idx) => `${id}:${idx}`;
+function ensureTurn(key) { return S.turns[key] || (S.turns[key] = { labels: [], note: "" }); }
+function ensureIv(id) { return S.interviews[id] || (S.interviews[id] = { done: false }); }
+function complete(l) { return !!l.target && (l.family !== "role" || (!!l.role_type && l.role_type !== "not-role")); }
+function ivLabels(id) {
+  let n = 0;
+  for (const [k, t] of Object.entries(S.turns)) if (k.startsWith(id + ":")) n += t.labels.length;
+  return n;
+}
+function setStatus(text, cls = "") { const s = document.getElementById("status"); s.textContent = text; s.className = "status " + cls; }
+
+function touch() {
+  S.client_ts = Date.now();
+  try { localStorage.setItem(lsKey(), JSON.stringify(S)); } catch (e) { /* storage full: server copy still saves */ }
+  setStatus("unsaved");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 600);
+  renderSide();
+}
+async function save() {
+  setStatus("saving…");
+  try {
+    const r = await fetch("/api/gold_save", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sample: SAMPLE, coder, codebook: F.codebook, client_ts: S.client_ts, turns: S.turns, interviews: S.interviews }) });
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error(j.error || r.status);
+    setStatus("saved " + j.saved_at.slice(11), "ok");
+  } catch (e) {
+    setStatus("save failed (kept in this browser): " + e.message, "bad");
+  }
+}
+
+// ------------------------------------------------------------------ start
+async function start() {
+  const r = await fetch(`/api/gold_frame?sample=${encodeURIComponent(SAMPLE)}`);
+  F = await r.json();
+  if (F.error) { document.getElementById("app").textContent = F.error; return; }
+  document.getElementById("sampleName").textContent = `${SAMPLE} · ${F.interviews.length} interviews`;
+  document.getElementById("cbName").textContent = F.codebook;
+  renderDrawer();
+  if (!coder || !NAME_RE.test(coder)) return gate();
+  await loadLabels();
+}
+function gate() {
+  const inp = h("input", { placeholder: "e.g. coder1", value: coder });
+  const err = h("div", { class: "err" });
+  const go = async () => {
+    const v = inp.value.trim().toLowerCase();
+    if (!NAME_RE.test(v)) { err.textContent = "Lowercase letters, digits and hyphens only."; return; }
+    coder = v; localStorage.setItem("gold.coder", coder); await loadLabels();
+  };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  const app = document.getElementById("app");
+  app.replaceChildren(h("div", { class: "gate" },
+    h("h2", {}, "Blind labelling"),
+    h("p", {}, `You will read ${F.interviews.length} whole interviews. Under each participant turn, add a label for every anthropomorphic expression you see, using the ${F.codebook} codebook (button at top right). At the end of each interview, give three ratings. Labels save as you go.`),
+    h("p", {}, "Coder name (it names your labels file): "), inp, " ", h("button", { class: "btn primary", onclick: go }, "Start"), err));
+  inp.focus();
+}
+async function loadLabels() {
+  document.getElementById("coderName").textContent = "coder: " + coder;
+  const r = await fetch(`/api/gold_load?sample=${encodeURIComponent(SAMPLE)}&coder=${encodeURIComponent(coder)}`);
+  const D = await r.json();
+  let L = null;
+  try { L = JSON.parse(localStorage.getItem(lsKey()) || "null"); } catch (e) { L = null; }
+  if (L && (L.client_ts || 0) > (D.client_ts || 0)) { S = L; await save(); }
+  else { S = { turns: D.turns || {}, interviews: D.interviews || {}, client_ts: D.client_ts || 0 }; if (D.updated_at) setStatus("loaded, saved " + D.updated_at.slice(11), "ok"); }
+  const firstOpen = F.interviews.findIndex(x => !(S.interviews[x.id] || {}).done);
+  cur = firstOpen < 0 ? 0 : firstOpen;
+  const app = document.getElementById("app");
+  app.replaceChildren(h("div", { class: "layout" }, h("nav", { class: "side", id: "side" }), h("main", { id: "main" })));
+  renderSide(); renderMain();
+}
+
+// ------------------------------------------------------------------ sidebar
+function renderSide() {
+  const side = document.getElementById("side");
+  if (!side) return;
+  const done = ivs().filter(x => (S.interviews[x.id] || {}).done).length;
+  const items = ivs().map((x, i) => h("div", { class: "item" + (i === cur ? " cur" : ""), onclick: () => { cur = i; renderSide(); renderMain(); } },
+    h("span", { class: "n" }, i + 1), h("span", { class: "id" }, x.id),
+    x.has_cw ? h("span", { class: "cw", title: "content warning" }, "CW") : null,
+    h("span", { class: "muted" }, ivLabels(x.id) || ""),
+    h("span", { class: "done" }, (S.interviews[x.id] || {}).done ? "✓" : "")));
+  side.replaceChildren(h("div", { class: "prog" }, `${done} of ${ivs().length} interviews done`), ...items);
+}
+
+// ------------------------------------------------------------------ interview
+function renderMain() {
+  const x = iv(), main = document.getElementById("main");
+  const pturns = x.turns.filter(t => t.role === "user").length;
+  const kids = [
+    h("div", { class: "ivhead" }, h("h2", {}, x.id), h("span", { class: "muted" }, `interview ${cur + 1} of ${ivs().length} · ${pturns} participant turns`)),
+    h("div", { class: "howto" }, "Read the whole interview first. Then, under each participant turn, click a family for each anthropomorphic expression and fill voice, polarity and target. A turn with nothing needs no action. Interviewer turns are context only."),
+  ];
+  if (x.has_cw) kids.push(h("div", { class: "cwnote" }, "This interview carries a content warning."));
+  for (const t of x.turns) {
+    if (t.role === "user") kids.push(turnCard(x, t));
+    else kids.push(h("div", { class: "iturn" }, h("b", {}, `I ${t.idx}  `), t.text));
+  }
+  kids.push(ratingsBlock(x));
+  main.replaceChildren(...kids);
+  window.scrollTo(0, 0);
+}
+function turnCard(x, t) {
+  const key = tkey(x.id, t.idx), T = S.turns[key] || { labels: [], note: "" };
+  const used = new Set(T.labels.map(l => l.family));
+  const chips = h("div", { class: "chips" });
+  const fams = codes("family"), grouped = new Set(GROUPS.flatMap(g => g[1]));
+  const groups = GROUPS.concat(fams.some(f => !grouped.has(f)) ? [["Other", fams.filter(f => !grouped.has(f))]] : []);
+  for (const [g, list] of groups) {
+    chips.append(h("div", { class: "cgroup" }, h("span", { class: "glabel" }, g),
+      ...list.filter(f => fams.includes(f)).map(f => h("button", { class: "chip" + (used.has(f) ? " on" : ""), title: defn("family", f),
+        onclick: () => addLabel(x, t, f) }, f))));
+  }
+  const labels = h("div", { class: "labels" }, ...T.labels.map((l, i) => labelRow(x, t, i)));
+  const note = h("textarea", { class: "note", rows: 1, placeholder: "note (optional)" });
+  note.value = T.note || "";
+  note.addEventListener("input", () => { ensureTurn(key).note = note.value; touch(); });
+  const noteBox = T.note ? note : h("button", { class: "addnote", onclick: (e) => { e.currentTarget.replaceWith(note); note.focus(); } }, "+ note");
+  return h("div", { class: "pturn" + (T.labels.length ? " has" : ""), id: `t-${t.idx}` },
+    h("div", { class: "thead" }, h("b", {}, `P ${t.idx}`)), h("div", { class: "ptext" }, t.text), chips, labels, noteBox);
+}
+function select(key, value, onchange, blank) {
+  const s = h("select", { title: F.dims[key].question || key });
+  if (blank) s.append(h("option", { value: "" }, blank));
+  for (const c of codes(key)) {
+    if (key === "role_type" && c === "not-role") continue;
+    const o = h("option", { value: c, title: defn(key, c) }, c);
+    if (c === value) o.selected = true;
+    s.append(o);
+  }
+  if (!value && blank) s.value = "";
+  s.addEventListener("change", () => onchange(s.value));
+  return s;
+}
+function labelRow(x, t, i) {
+  const key = tkey(x.id, t.idx), l = S.turns[key].labels[i];
+  const row = h("div", { class: "lrow" + (complete(l) ? "" : " incomplete") });
+  const upd = (k) => (v) => { l[k] = v; row.className = "lrow" + (complete(l) ? "" : " incomplete"); touch(); };
+  row.append(h("span", { class: "fam", title: defn("family", l.family) }, l.family),
+    "voice", select("voice", l.voice, upd("voice")),
+    "polarity", select("polarity", l.polarity, upd("polarity")),
+    "target", select("target", l.target, upd("target"), "— choose —"));
+  if (l.family === "role") row.append("role type", select("role_type", l.role_type === "not-role" ? "" : l.role_type, upd("role_type"), "— choose —"));
+  row.append(h("button", { class: "x", title: "remove this label", onclick: () => { S.turns[key].labels.splice(i, 1); touch(); rerender(x, t); } }, "×"));
+  return row;
+}
+function addLabel(x, t, family) {
+  const key = tkey(x.id, t.idx);
+  ensureTurn(key).labels.push({ family, voice: "own", polarity: "affirmed", target: "", role_type: family === "role" ? "" : "not-role" });
+  touch(); rerender(x, t);
+}
+function rerender(x, t) {
+  const old = document.getElementById(`t-${t.idx}`);
+  if (old) old.replaceWith(turnCard(x, t));
+}
+
+// ------------------------------------------------------------------ ratings
+function ratingsBlock(x) {
+  const I = S.interviews[x.id] || { done: false };
+  const block = h("div", { class: "ratings" }, h("h3", {}, "After reading: how positive is this participant about…"));
+  for (const [k, q, allowNone] of RATINGS) {
+    const scale = h("div", { class: "scale" });
+    const opts = SCALE.concat(allowNone ? [["none", "not discussed"]] : []);
+    for (const [v, lab] of opts) {
+      const inp = h("input", { type: "radio", name: `${x.id}-${k}`, value: String(v) });
+      if (I[k] !== undefined && String(I[k]) === String(v)) inp.checked = true;
+      const label = h("label", { class: inp.checked ? "sel" : "" }, inp, lab);
+      inp.addEventListener("change", () => {
+        ensureIv(x.id)[k] = v; touch();
+        scale.querySelectorAll("label").forEach(el => el.classList.toggle("sel", el.contains(inp)));
+      });
+      scale.append(label);
+    }
+    block.append(h("div", { class: "rq" }, h("div", { class: "q" }, q), scale));
+  }
+  const note = h("textarea", { class: "note", rows: 2, placeholder: "interview note (optional)" });
+  note.value = I.note || "";
+  note.addEventListener("input", () => { ensureIv(x.id).note = note.value; touch(); });
+  const err = h("span", { class: "err" });
+  const doneBtn = h("button", { class: "btn primary", onclick: () => markDone(x, err) }, I.done ? "Done ✓ · next" : "Done · next interview");
+  const prev = h("button", { class: "btn", onclick: () => go(cur - 1), disabled: cur === 0 }, "← previous");
+  const next = h("button", { class: "btn", onclick: () => go(cur + 1), disabled: cur === ivs().length - 1 }, "next →");
+  block.append(note, h("div", { class: "donebar" }, prev, doneBtn, next, err));
+  return block;
+}
+function markDone(x, err) {
+  const I = S.interviews[x.id] || {};
+  const missing = RATINGS.filter(([k]) => I[k] === undefined).map(r => r[3]);
+  const bad = Object.entries(S.turns).filter(([k, t]) => k.startsWith(x.id + ":") && t.labels.some(l => !complete(l))).map(([k]) => "P " + k.split(":")[1]);
+  if (missing.length || bad.length) {
+    err.textContent = [missing.length ? "Rating missing: " + missing.join(", ") : "", bad.length ? "Label needs a target or role type in " + bad.join(", ") : ""].filter(Boolean).join(" · ");
+    return;
+  }
+  ensureIv(x.id).done = true; touch();
+  const nextOpen = ivs().findIndex((y, i) => i > cur && !(S.interviews[y.id] || {}).done);
+  go(nextOpen >= 0 ? nextOpen : cur);
+}
+function go(i) { if (i < 0 || i >= ivs().length) return; cur = i; renderSide(); renderMain(); }
+
+// ------------------------------------------------------------------ codebook drawer
+function renderDrawer() {
+  const d = document.getElementById("drawer");
+  const dl = (key) => h("dl", {}, ...F.dims[key].codes.flatMap(c => [h("dt", {}, c.code), h("dd", {}, c.definition)]));
+  d.replaceChildren(
+    h("div", { style: "display:flex;justify-content:space-between;align-items:center" }, h("b", {}, F.codebook), h("button", { class: "btn", onclick: () => d.classList.remove("open") }, "close")),
+    h("h3", {}, "Instructions"), h("div", { class: "pre" }, F.instructions.trim()),
+    h("h3", {}, "Family"), h("div", { class: "pre muted" }, F.dims.family.rules), dl("family"),
+    h("h3", {}, "Voice"), h("div", { class: "pre muted" }, F.dims.voice.rules), dl("voice"),
+    h("h3", {}, "Polarity"), h("div", { class: "pre muted" }, F.dims.polarity.rules), dl("polarity"),
+    h("h3", {}, "Target"), h("div", { class: "pre muted" }, F.dims.target.rules), dl("target"),
+    h("h3", {}, "Role type"), dl("role_type"));
+}
+document.getElementById("cbBtn").addEventListener("click", () => F && document.getElementById("drawer").classList.toggle("open"));
+document.getElementById("dlBtn").addEventListener("click", () => {
+  if (!F || !coder) return;
+  const blob = new Blob([JSON.stringify({ sample: SAMPLE, coder, codebook: F.codebook, ...S }, null, 1)], { type: "application/json" });
+  const a = h("a", { href: URL.createObjectURL(blob), download: `${SAMPLE}-${coder}-backup.json` });
+  document.body.append(a); a.click(); a.remove();
+});
+function setTop() { document.documentElement.style.setProperty("--top", document.querySelector(".top").offsetHeight + "px"); }
+window.addEventListener("resize", setTop); setTop();
+start();
+</script>
+</body>
+</html>

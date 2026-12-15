@@ -1,0 +1,8 @@
+# Settings for ./tai. Relative paths are relative to this folder.
+parquet = "data/raw/transcripts.parquet"
+db = "data/thoughts.duckdb"
+lenses_dir = "lenses"
+
+# Topic used when a command gets none. Any topic spec works: an explorer slug or URL,
+# @lens, q1..q9, or a tag label. See README.md.
+default_topic = "q9-ai-s-nature-and-meaning--ai-s-mind-and-moral-status"

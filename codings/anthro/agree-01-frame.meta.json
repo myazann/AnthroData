@@ -1,0 +1,12 @@
+{
+ "codebook": "anthro@0.3",
+ "frame": "whole interviews, all turns",
+ "frame_size": 93372,
+ "excluded": 117,
+ "seed": "agree01",
+ "n": 20,
+ "filters": "language en",
+ "drawn_at": "2026-12-15 19:38:46",
+ "order": "hash(id || ':' || seed), excluded ids removed, first n kept",
+ "exclude_file": "codings/anthro/agree-01-exclude.txt"
+}

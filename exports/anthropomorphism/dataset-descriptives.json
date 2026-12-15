@@ -1,0 +1,770 @@
+{
+ "overview": {
+  "all": {
+   "interviews": 187098,
+   "countries": 149,
+   "languages": 82,
+   "turns": 6215516,
+   "participant_turns": 3014218,
+   "turns_per_interview": [
+    29.0,
+    33.0,
+    35.0
+   ],
+   "participant_turns_per_interview": [
+    14.0,
+    16.0,
+    17.0
+   ],
+   "participant_chars_per_interview": [
+    1222.0,
+    2042.0,
+    3384.0
+   ],
+   "chars_per_participant_turn": [
+    37.0,
+    94.0,
+    203.0
+   ],
+   "participant_share_of_chars": 0.4201709196683631,
+   "short_participant_turns": 0.12274560101492327,
+   "interviews_5_turns_15_chars": 186908,
+   "interviews_with_cw": 4810
+  },
+  "en": {
+   "interviews": 93372,
+   "countries": 147,
+   "languages": 1,
+   "turns": 3167274,
+   "participant_turns": 1536955,
+   "turns_per_interview": [
+    31.0,
+    33.0,
+    37.0
+   ],
+   "participant_turns_per_interview": [
+    15.0,
+    16.0,
+    18.0
+   ],
+   "participant_chars_per_interview": [
+    1514.0,
+    2446.0,
+    3961.0
+   ],
+   "chars_per_participant_turn": [
+    43.0,
+    110.0,
+    236.0
+   ],
+   "participant_share_of_chars": 0.4565870181905373,
+   "short_participant_turns": 0.11027844016252916,
+   "interviews_5_turns_15_chars": 93370,
+   "interviews_with_cw": 2911
+  },
+  "other": {
+   "interviews": 93726,
+   "countries": 142,
+   "languages": 81,
+   "turns": 3048242,
+   "participant_turns": 1477263,
+   "turns_per_interview": [
+    29.0,
+    31.0,
+    35.0
+   ],
+   "participant_turns_per_interview": [
+    14.0,
+    15.0,
+    17.0
+   ],
+   "participant_chars_per_interview": [
+    1006.0,
+    1692.0,
+    2804.0
+   ],
+   "chars_per_participant_turn": [
+    32.0,
+    80.0,
+    172.0
+   ],
+   "participant_share_of_chars": 0.3775634080707917,
+   "short_participant_turns": 0.13571652441034535,
+   "interviews_5_turns_15_chars": 93538,
+   "interviews_with_cw": 1899
+  }
+ },
+ "languages": [
+  {
+   "lang": "English",
+   "n": 93372,
+   "chars_p25": 1514.0,
+   "chars_med": 2446.0,
+   "chars_p75": 3961.0,
+   "uturns_med": 16.0
+  },
+  {
+   "lang": "Spanish",
+   "n": 23744,
+   "chars_p25": 1274.0,
+   "chars_med": 1990.0,
+   "chars_p75": 3111.0,
+   "uturns_med": 16.0
+  },
+  {
+   "lang": "Portuguese",
+   "n": 12765,
+   "chars_p25": 1139.0,
+   "chars_med": 1795.0,
+   "chars_p75": 2820.0,
+   "uturns_med": 15.0
+  },
+  {
+   "lang": "Japanese",
+   "n": 11787,
+   "chars_p25": 524.0,
+   "chars_med": 840.0,
+   "chars_p75": 1337.0,
+   "uturns_med": 15.0
+  },
+  {
+   "lang": "French",
+   "n": 11561,
+   "chars_p25": 1304.0,
+   "chars_med": 2042.0,
+   "chars_p75": 3270.0,
+   "uturns_med": 15.0
+  },
+  {
+   "lang": "German",
+   "n": 7024,
+   "chars_p25": 1650.0,
+   "chars_med": 2564.5,
+   "chars_p75": 4003.5,
+   "uturns_med": 15.0
+  },
+  {
+   "lang": "Korean",
+   "n": 6308,
+   "chars_p25": 638.0,
+   "chars_med": 990.0,
+   "chars_p75": 1564.0,
+   "uturns_med": 15.0
+  },
+  {
+   "lang": "Italian",
+   "n": 5276,
+   "chars_p25": 1327.75,
+   "chars_med": 2080.5,
+   "chars_p75": 3171.0,
+   "uturns_med": 15.0
+  },
+  {
+   "lang": "Russian",
+   "n": 3345,
+   "chars_p25": 1317.0,
+   "chars_med": 2108.0,
+   "chars_p75": 3455.0,
+   "uturns_med": 15.0
+  },
+  {
+   "lang": "Chinese",
+   "n": 2426,
+   "chars_p25": 458.0,
+   "chars_med": 739.0,
+   "chars_p75": 1233.75,
+   "uturns_med": 16.0
+  },
+  {
+   "lang": "Indonesian",
+   "n": 1844,
+   "chars_p25": 1167.0,
+   "chars_med": 1743.5,
+   "chars_p75": 2615.75,
+   "uturns_med": 16.0
+  },
+  {
+   "lang": "Arabic",
+   "n": 1074,
+   "chars_p25": 804.25,
+   "chars_med": 1161.0,
+   "chars_p75": 1832.5,
+   "uturns_med": 15.0
+  },
+  {
+   "lang": "Other 70 languages",
+   "n": 6572,
+   "chars_p25": 1127.0,
+   "chars_med": 1793.0,
+   "chars_p75": 2858.25,
+   "uturns_med": 16.0
+  }
+ ],
+ "countries": [
+  {
+   "country": "United States",
+   "n": 32003,
+   "en": 29890,
+   "other": 2113
+  },
+  {
+   "country": "Japan",
+   "n": 12883,
+   "en": 781,
+   "other": 12102
+  },
+  {
+   "country": "Brazil",
+   "n": 12411,
+   "en": 726,
+   "other": 11685
+  },
+  {
+   "country": "India",
+   "n": 11992,
+   "en": 11491,
+   "other": 501
+  },
+  {
+   "country": "Germany",
+   "n": 8948,
+   "en": 2320,
+   "other": 6628
+  },
+  {
+   "country": "France",
+   "n": 7739,
+   "en": 785,
+   "other": 6954
+  },
+  {
+   "country": "South Korea",
+   "n": 6248,
+   "en": 212,
+   "other": 6036
+  },
+  {
+   "country": "Italy",
+   "n": 5837,
+   "en": 676,
+   "other": 5161
+  },
+  {
+   "country": "Mexico",
+   "n": 5590,
+   "en": 708,
+   "other": 4882
+  },
+  {
+   "country": "United Kingdom",
+   "n": 4987,
+   "en": 4736,
+   "other": 251
+  },
+  {
+   "country": "Argentina",
+   "n": 4271,
+   "en": 277,
+   "other": 3994
+  },
+  {
+   "country": "Canada",
+   "n": 4156,
+   "en": 3453,
+   "other": 703
+  },
+  {
+   "country": "Spain",
+   "n": 4084,
+   "en": 764,
+   "other": 3320
+  },
+  {
+   "country": "Colombia",
+   "n": 3772,
+   "en": 306,
+   "other": 3466
+  },
+  {
+   "country": "Nigeria",
+   "n": 3382,
+   "en": 3373,
+   "other": 9
+  }
+ ],
+ "en_from_other_language_countries": {
+  "en_interviews": 15120,
+  "countries": 65
+ },
+ "regions": [
+  {
+   "region": "Europe & Central Asia",
+   "n": 53235,
+   "en": 22062
+  },
+  {
+   "region": "North America",
+   "n": 36159,
+   "en": 33343
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "n": 34185,
+   "en": 3078
+  },
+  {
+   "region": "East Asia & Pacific",
+   "n": 32052,
+   "en": 8877
+  },
+  {
+   "region": "South Asia",
+   "n": 15684,
+   "en": 14853
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "n": 10107,
+   "en": 7343
+  },
+  {
+   "region": "Middle East & North Africa",
+   "n": 5652,
+   "en": 3802
+  },
+  {
+   "region": "Other",
+   "n": 17,
+   "en": 11
+  },
+  {
+   "region": "Not recorded",
+   "n": 7,
+   "en": 3
+  }
+ ],
+ "chars_hist": [
+  {
+   "group": "Other languages",
+   "lo": 126,
+   "hi": 158,
+   "n": 36,
+   "share": 0.0003840983291722681
+  },
+  {
+   "group": "Other languages",
+   "lo": 158,
+   "hi": 200,
+   "n": 202,
+   "share": 0.0021552184025777268
+  },
+  {
+   "group": "Other languages",
+   "lo": 200,
+   "hi": 251,
+   "n": 351,
+   "share": 0.003744958709429614
+  },
+  {
+   "group": "Other languages",
+   "lo": 251,
+   "hi": 316,
+   "n": 739,
+   "share": 0.007884685146064059
+  },
+  {
+   "group": "Other languages",
+   "lo": 316,
+   "hi": 398,
+   "n": 1305,
+   "share": 0.013923564432494718
+  },
+  {
+   "group": "Other languages",
+   "lo": 398,
+   "hi": 501,
+   "n": 2561,
+   "share": 0.02732432836139385
+  },
+  {
+   "group": "Other languages",
+   "lo": 501,
+   "hi": 631,
+   "n": 4203,
+   "share": 0.0448434799308623
+  },
+  {
+   "group": "Other languages",
+   "lo": 631,
+   "hi": 794,
+   "n": 5984,
+   "share": 0.063845677826857
+  },
+  {
+   "group": "Other languages",
+   "lo": 794,
+   "hi": 1000,
+   "n": 7815,
+   "share": 0.08338134562447987
+  },
+  {
+   "group": "Other languages",
+   "lo": 1000,
+   "hi": 1259,
+   "n": 9617,
+   "share": 0.10260760087915839
+  },
+  {
+   "group": "Other languages",
+   "lo": 1259,
+   "hi": 1585,
+   "n": 10822,
+   "share": 0.11546422550839681
+  },
+  {
+   "group": "Other languages",
+   "lo": 1585,
+   "hi": 1995,
+   "n": 11390,
+   "share": 0.12152444359089261
+  },
+  {
+   "group": "Other languages",
+   "lo": 1995,
+   "hi": 2512,
+   "n": 10654,
+   "share": 0.11367176663892622
+  },
+  {
+   "group": "Other languages",
+   "lo": 2512,
+   "hi": 3162,
+   "n": 9178,
+   "share": 0.09792373514286323
+  },
+  {
+   "group": "Other languages",
+   "lo": 3162,
+   "hi": 3981,
+   "n": 7077,
+   "share": 0.07550732987644837
+  },
+  {
+   "group": "Other languages",
+   "lo": 3981,
+   "hi": 5012,
+   "n": 4838,
+   "share": 0.051618547681539804
+  },
+  {
+   "group": "Other languages",
+   "lo": 5012,
+   "hi": 6310,
+   "n": 3105,
+   "share": 0.03312848089110813
+  },
+  {
+   "group": "Other languages",
+   "lo": 6310,
+   "hi": 7943,
+   "n": 1834,
+   "share": 0.019567675991720546
+  },
+  {
+   "group": "Other languages",
+   "lo": 7943,
+   "hi": 10000,
+   "n": 939,
+   "share": 0.01001856475257666
+  },
+  {
+   "group": "Other languages",
+   "lo": 10000,
+   "hi": 12589,
+   "n": 543,
+   "share": 0.00579348313168171
+  },
+  {
+   "group": "Other languages",
+   "lo": 12589,
+   "hi": 15849,
+   "n": 256,
+   "share": 0.0027313658963361285
+  },
+  {
+   "group": "Other languages",
+   "lo": 15849,
+   "hi": 19953,
+   "n": 138,
+   "share": 0.0014723769284936943
+  },
+  {
+   "group": "Other languages",
+   "lo": 19953,
+   "hi": 25119,
+   "n": 72,
+   "share": 0.0007681966583445362
+  },
+  {
+   "group": "Other languages",
+   "lo": 25119,
+   "hi": 31623,
+   "n": 38,
+   "share": 0.0004054371252373941
+  },
+  {
+   "group": "Other languages",
+   "lo": 31623,
+   "hi": 39811,
+   "n": 13,
+   "share": 0.00013870217442331904
+  },
+  {
+   "group": "Other languages",
+   "lo": 39811,
+   "hi": 50119,
+   "n": 11,
+   "share": 0.00011736337835819304
+  },
+  {
+   "group": "Other languages",
+   "lo": 50119,
+   "hi": 63096,
+   "n": 2,
+   "share": 2.1338796065126004e-05
+  },
+  {
+   "group": "Other languages",
+   "lo": 63096,
+   "hi": 79433,
+   "n": 2,
+   "share": 2.1338796065126004e-05
+  },
+  {
+   "group": "Other languages",
+   "lo": 125893,
+   "hi": 158489,
+   "n": 1,
+   "share": 1.0669398032563002e-05
+  },
+  {
+   "group": "English",
+   "lo": 316,
+   "hi": 398,
+   "n": 74,
+   "share": 0.0007925288094932099
+  },
+  {
+   "group": "English",
+   "lo": 398,
+   "hi": 501,
+   "n": 749,
+   "share": 0.008021676733924517
+  },
+  {
+   "group": "English",
+   "lo": 501,
+   "hi": 631,
+   "n": 1527,
+   "share": 0.016353939082380156
+  },
+  {
+   "group": "English",
+   "lo": 631,
+   "hi": 794,
+   "n": 2756,
+   "share": 0.029516343229233605
+  },
+  {
+   "group": "English",
+   "lo": 794,
+   "hi": 1000,
+   "n": 4436,
+   "share": 0.047508889174484856
+  },
+  {
+   "group": "English",
+   "lo": 1000,
+   "hi": 1259,
+   "n": 6736,
+   "share": 0.07214154136143598
+  },
+  {
+   "group": "English",
+   "lo": 1259,
+   "hi": 1585,
+   "n": 9002,
+   "share": 0.0964100586899713
+  },
+  {
+   "group": "English",
+   "lo": 1585,
+   "hi": 1995,
+   "n": 10988,
+   "share": 0.11767981836096475
+  },
+  {
+   "group": "English",
+   "lo": 1995,
+   "hi": 2512,
+   "n": 11834,
+   "share": 0.12674035042625198
+  },
+  {
+   "group": "English",
+   "lo": 2512,
+   "hi": 3162,
+   "n": 11829,
+   "share": 0.1266868011823673
+  },
+  {
+   "group": "English",
+   "lo": 3162,
+   "hi": 3981,
+   "n": 10313,
+   "share": 0.11045067043653344
+  },
+  {
+   "group": "English",
+   "lo": 3981,
+   "hi": 5012,
+   "n": 8323,
+   "share": 0.08913807137043225
+  },
+  {
+   "group": "English",
+   "lo": 5012,
+   "hi": 6310,
+   "n": 5957,
+   "share": 0.0637985691642034
+  },
+  {
+   "group": "English",
+   "lo": 6310,
+   "hi": 7943,
+   "n": 3888,
+   "share": 0.041639892044724326
+  },
+  {
+   "group": "English",
+   "lo": 7943,
+   "hi": 10000,
+   "n": 2293,
+   "share": 0.024557683245512572
+  },
+  {
+   "group": "English",
+   "lo": 10000,
+   "hi": 12589,
+   "n": 1308,
+   "share": 0.014008482200231332
+  },
+  {
+   "group": "English",
+   "lo": 12589,
+   "hi": 15849,
+   "n": 707,
+   "share": 0.007571863085293236
+  },
+  {
+   "group": "English",
+   "lo": 15849,
+   "hi": 19953,
+   "n": 326,
+   "share": 0.003491410701280898
+  },
+  {
+   "group": "English",
+   "lo": 19953,
+   "hi": 25119,
+   "n": 180,
+   "share": 0.0019277727798483486
+  },
+  {
+   "group": "English",
+   "lo": 25119,
+   "hi": 31623,
+   "n": 74,
+   "share": 0.0007925288094932099
+  },
+  {
+   "group": "English",
+   "lo": 31623,
+   "hi": 39811,
+   "n": 42,
+   "share": 0.0004498136486312813
+  },
+  {
+   "group": "English",
+   "lo": 39811,
+   "hi": 50119,
+   "n": 17,
+   "share": 0.00018206742920789959
+  },
+  {
+   "group": "English",
+   "lo": 50119,
+   "hi": 63096,
+   "n": 6,
+   "share": 6.425909266161162e-05
+  },
+  {
+   "group": "English",
+   "lo": 63096,
+   "hi": 79433,
+   "n": 4,
+   "share": 4.283939510774108e-05
+  },
+  {
+   "group": "English",
+   "lo": 79433,
+   "hi": 100000,
+   "n": 1,
+   "share": 1.070984877693527e-05
+  },
+  {
+   "group": "English",
+   "lo": 100000,
+   "hi": 125893,
+   "n": 2,
+   "share": 2.141969755387054e-05
+  }
+ ],
+ "chars_min_max": [
+  144,
+  131693,
+  0
+ ],
+ "content_warnings": [
+  {
+   "label": "suicide or self-harm",
+   "n": 1654,
+   "en": 915
+  },
+  {
+   "label": "violence or abuse",
+   "n": 1481,
+   "en": 935
+  },
+  {
+   "label": "hateful language",
+   "n": 853,
+   "en": 544
+  },
+  {
+   "label": "mental health crises",
+   "n": 422,
+   "en": 275
+  },
+  {
+   "label": "drugs or addiction",
+   "n": 348,
+   "en": 242
+  },
+  {
+   "label": "sexual content",
+   "n": 225,
+   "en": 125
+  }
+ ]
+}

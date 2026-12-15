@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your thoughts on AI · interview explorer</title>
+<style>
+:root {
+  color-scheme: light;
+  --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --hair: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --track: #eef4fc;
+  --mark: #fff1a8; --warn-ink: #8a4b00; --warn-bg: #fff4e5; --chip: #f1f1f1; --chip-main: #e3efff;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --hair: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --track: #1d2633;
+    --mark: #5a4a00; --warn-ink: #f6c27a; --warn-bg: #2d2214; --chip: #262626; --chip-main: #17304f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+  --hair: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --track: #1d2633;
+  --mark: #5a4a00; --warn-ink: #f6c27a; --warn-bg: #2d2214; --chip: #262626; --chip-main: #17304f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 14px/1.5 var(--font); color: var(--ink); background: var(--plane); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--series-1); }
+.top { display: flex; align-items: center; gap: 16px; padding: 10px 18px; background: var(--surface);
+  border-bottom: 1px solid var(--hair); position: sticky; top: 0; z-index: 5; }
+.top .brand { font-weight: 600; }
+.top .meta { color: var(--ink-2); font-size: 12.5px; flex: 1; }
+.iconbtn { border: 1px solid var(--hair); background: var(--surface); border-radius: 8px; padding: 4px 10px; }
+.layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: calc(100vh - 49px); }
+aside.side { border-right: 1px solid var(--hair); background: var(--surface); padding: 14px; overflow: auto;
+  position: sticky; top: 49px; height: calc(100vh - 49px); }
+aside.side h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2);
+  margin: 18px 0 6px; font-weight: 600; }
+.topicform { display: flex; gap: 6px; }
+.topicform input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--hair); border-radius: 8px; background: var(--plane); }
+.topicform button, .btn { border: 1px solid var(--hair); background: var(--surface); border-radius: 8px; padding: 5px 10px; }
+.btn.primary { background: var(--series-1); color: #fff; border-color: var(--series-1); }
+.hint { color: var(--ink-2); font-size: 12px; }
+.lens, .qbtn { display: block; width: 100%; text-align: left; border: 1px solid var(--hair); background: var(--surface);
+  border-radius: 8px; padding: 6px 8px; margin: 4px 0; }
+.lens small { display: block; color: var(--ink-2); }
+.qrow { display: flex; flex-wrap: wrap; gap: 4px; }
+.qrow .qbtn { width: auto; display: inline-block; margin: 0; padding: 3px 8px; }
+.lens[aria-current="true"], .qbtn[aria-current="true"], .tag[aria-current="true"] { border-color: var(--series-1); background: var(--chip-main); }
+#treeFilter { width: 100%; padding: 6px 8px; border: 1px solid var(--hair); border-radius: 8px; background: var(--plane); margin-bottom: 6px; }
+details.q { margin: 2px 0; }
+details.q > summary { cursor: pointer; padding: 4px 2px; font-weight: 600; font-size: 13px; }
+.taxname { color: var(--ink-2); font-size: 12px; margin: 6px 0 2px 6px; }
+ul.tree { list-style: none; margin: 0; padding-left: 10px; }
+ul.tree ul.tree { padding-left: 14px; }
+.tag { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: 1px solid transparent;
+  background: none; border-radius: 6px; padding: 2px 6px; font-size: 13px; }
+.tag:hover { background: var(--chip); }
+.tag .n { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 12px; }
+main { padding: 16px 22px 60px; min-width: 0; }
+main.loading .fade { opacity: .45; transition: opacity .15s; }
+.err { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+.head h2 { margin: 0 0 4px; font-size: 20px; }
+.head .def { color: var(--ink-2); font-size: 12.5px; word-break: break-word; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 2px; }
+.stat b { font-size: 22px; font-weight: 600; display: block; line-height: 1.2; }
+.stat span { color: var(--ink-2); font-size: 12.5px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 6px; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; }
+.filters label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.filters select, .filters input[type=text], .filters input[type=number] { padding: 4px 6px; border: 1px solid var(--hair); border-radius: 6px; background: var(--plane); color: var(--ink); }
+.filters input[type=number] { width: 70px; }
+.filters input[type=text] { width: 170px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--hair); margin: 10px 0 14px; }
+.tabs button { border: none; background: none; padding: 8px 12px; border-bottom: 2px solid transparent; color: var(--ink-2); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--series-1); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+.card { background: var(--surface); border: 1px solid var(--hair); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+.badge { background: var(--chip); color: var(--ink); border-radius: 6px; padding: 1px 6px; font-weight: 600; font-size: 12px; }
+.cw { background: var(--warn-bg); color: var(--warn-ink); border-radius: 6px; padding: 1px 6px; font-size: 12px; }
+.spacer { flex: 1; }
+.linkbtn { border: none; background: none; color: var(--series-1); padding: 0; text-align: left; }
+td.tagcell { min-width: 210px; }
+.ask { color: var(--ink-2); font-size: 13px; margin: 8px 0 6px; cursor: pointer; }
+.ask b { color: var(--ink-2); font-weight: 600; }
+.answer p { margin: 0 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer { font-size: 14.5px; }
+mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.chip { border: none; background: var(--chip); border-radius: 999px; padding: 1px 9px; font-size: 12px; }
+.chip.main { background: var(--chip-main); font-weight: 600; }
+.idline { color: var(--ink-2); font-size: 11.5px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+table.data { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; }
+table.data th, table.data td { padding: 5px 10px; border-bottom: 1px solid var(--hair); text-align: left; font-size: 13px; }
+table.data th { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tr:last-child td { border-bottom: none; }
+.who-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 22px; }
+.who-grid h3 { margin: 0 0 6px; font-size: 14px; }
+.barcell { width: 42%; min-width: 180px; }
+.bar-wrap { display: flex; align-items: center; gap: 8px; }
+.track { position: relative; flex: 1; height: 14px; }
+.bar { position: absolute; left: 0; top: 2px; height: 10px; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.bar:hover, .bar:focus { filter: brightness(1.12); outline: none; }
+.ref { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 1.5px dashed var(--ink-2); }
+.barval { width: 52px; text-align: right; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.dots { position: relative; flex: 1; height: 16px; }
+.dots .conn { position: absolute; top: 7.5px; height: 1px; background: var(--axis); }
+.dot { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); }
+.dot.topic { background: var(--series-1); z-index: 2; }
+.dot.rest { background: var(--series-2); }
+.dot:hover, .dot:focus { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink-2); margin: 4px 0 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.kwic { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; font-size: 13.5px; }
+.kwic .src { color: var(--ink-2); font-size: 12px; margin-bottom: 3px; }
+.note { color: var(--ink-2); font-size: 12.5px; margin: 6px 0; }
+.drawer { position: fixed; top: 49px; right: 0; bottom: 0; width: min(760px, 92vw); background: var(--surface);
+  border-left: 1px solid var(--hair); box-shadow: -12px 0 30px rgba(0,0,0,.12); overflow: auto; z-index: 20; padding: 0 0 40px; }
+.drawer .dhead { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--hair); padding: 10px 16px; display: flex; gap: 10px; align-items: center; z-index: 2; }
+.drawer .dbody { padding: 6px 18px; }
+.qbar { scroll-margin-top: 60px; margin: 18px 0 6px; padding: 6px 10px; background: var(--chip); border-radius: 8px; font-weight: 600; font-size: 13px; }
+.qbar.current { background: var(--chip-main); }
+.turn { margin: 8px 0; }
+.turn .who { font-size: 12px; color: var(--ink-2); }
+.turn.user .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.turn.assistant .txt { white-space: pre-wrap; color: var(--ink-2); overflow-wrap: anywhere; }
+#tip { position: fixed; pointer-events: none; z-index: 50; background: var(--surface); color: var(--ink); border: 1px solid var(--hair);
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); border-radius: 8px; padding: 6px 9px; font-size: 12.5px; display: none; max-width: 320px; }
+#tip strong { display: block; font-size: 14px; }
+#tip span { color: var(--ink-2); }
+.muted { color: var(--ink-2); }
+.more { margin: 8px 0 30px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  aside.side { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--hair); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Your thoughts on AI · interview explorer</div>
+  <div class="meta" id="meta">Loading…</div>
+  <button class="iconbtn" id="themeBtn" title="Switch light/dark">◐</button>
+</header>
+<div class="layout">
+  <aside class="side">
+    <form class="topicform" id="topicForm">
+      <input id="topicInput" placeholder="slug, explorer URL, @lens, q9, or a label" aria-label="Topic">
+      <button type="submit">Go</button>
+    </form>
+    <div class="hint" style="margin-top:4px">Join topics with + to take their union.</div>
+    <h3>Lenses</h3>
+    <div id="lenses"></div>
+    <h3>Every answer to a question</h3>
+    <div class="qrow" id="qbtns"></div>
+    <h3>Tags</h3>
+    <input id="treeFilter" placeholder="Filter tags…" aria-label="Filter tags">
+    <div id="tree"></div>
+  </aside>
+  <main id="main">
+    <div id="error"></div>
+    <section class="head fade" id="head"></section>
+    <div class="filters" id="filters">
+      <label>Language <select id="f-lang"><option value="">all</option></select></label>
+      <label>Region <select id="f-region"><option value="">all</option></select></label>
+      <label>Country <input type="text" id="f-country" placeholder="US,GB" style="width:80px"></label>
+      <label title="Only answers whose tag is the main focus"><input type="checkbox" id="f-main"> main focus only</label>
+      <label title="Drop interviews flagged with content warnings"><input type="checkbox" id="f-nocw"> hide content warnings</label>
+      <label title="Only interviews where all nine questions were located"><input type="checkbox" id="f-complete"> fully split only</label>
+      <label>Min words <input type="number" id="f-minw" min="0" step="10" value="0"></label>
+      <label>Answer matches <input type="text" id="f-grep" placeholder="regex, e.g. conscious|sentien"></label>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="answers">Answers</button>
+      <button role="tab" data-tab="who">Who</button>
+      <button role="tab" data-tab="cotags">Co-tags</button>
+      <button role="tab" data-tab="search">Search</button>
+    </nav>
+    <section id="tab-answers" class="fade" hidden>
+      <div class="row">
+        <label class="muted">Order
+          <select id="order"><option value="random">random</option><option value="longest">longest first</option><option value="shortest">shortest first</option></select>
+        </label>
+        <button class="btn" id="shuffle">Shuffle</button>
+        <span class="muted" id="ansCount"></span>
+      </div>
+      <div id="answers"></div>
+      <button class="btn more" id="loadMore" hidden>Load more</button>
+    </section>
+    <section id="tab-who" class="fade" hidden>
+      <p class="note" id="whoNote"></p>
+      <div class="who-grid" id="who"></div>
+    </section>
+    <section id="tab-cotags" class="fade" hidden>
+      <div class="row">
+        <label class="muted">Taxonomy <select id="coQ"><option value="">all other questions</option></select></label>
+        <label class="muted">Sort <select id="coSort"><option value="lift">lift</option><option value="n">count</option></select></label>
+        <label class="muted">Min topic interviews <input type="number" id="coMin" value="30" min="1" style="width:70px"></label>
+      </div>
+      <p class="note">For each tag on the same interviews: the share of topic interviews that carry it, against the share of all other interviews (same filters). Lift = the ratio. Click a tag to make it the topic.</p>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>topic interviews</span><span><i style="background:var(--series-2)"></i>all other interviews</span></div>
+      <div id="cotags"></div>
+    </section>
+    <section id="tab-search" hidden>
+      <form class="row" id="searchForm">
+        <input type="text" id="sq" placeholder="regex, e.g. moral (status|patient)|sentien" style="flex:1;min-width:240px;padding:6px 8px;border:1px solid var(--hair);border-radius:8px;background:var(--surface)">
+        <select id="sscope"><option value="topic">within this topic's answers</option><option value="all">all interviews</option></select>
+        <select id="sQ"><option value="">any question</option></select>
+        <select id="srole"><option value="user">participant turns</option><option value="assistant">interviewer turns</option><option value="any">both</option></select>
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+      <p class="note">RE2 regular expressions, case-insensitive. Interviews are stored in their original language, so an English pattern finds mostly English interviews. The filters above apply.</p>
+      <div id="sres" class="fade"></div>
+    </section>
+  </main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Interview"></aside>
+<div id="tip" role="tooltip"></div>
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmtInt = n => n == null ? "–" : Number(n).toLocaleString("en-US");
+const fmtPct = (x, d = 1) => x == null ? "–" : (100 * x).toFixed(d) + "%";
+const fmtLift = x => x == null ? "–" : x.toFixed(2) + "×";
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    e.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return e;
+}
+
+// ------------------------------------------------------------------ state
+const DEFAULTS = { t: "", lang: "", region: "", country: "", main: false, nocw: false, complete: false,
+  minw: 0, grep: "", tab: "answers", order: "random", seed: "1", iv: "", sq: "", sscope: "topic", sQ: "", srole: "user",
+  coQ: "", coSort: "lift", coMin: 30 };
+let S = { ...DEFAULTS };
+let META = null, TAX = [];
+const BOOL = ["main", "nocw", "complete"];
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const s = { ...DEFAULTS };
+  for (const k of Object.keys(DEFAULTS)) {
+    if (!p.has(k)) continue;
+    const v = p.get(k);
+    s[k] = BOOL.includes(k) ? v === "1" : (typeof DEFAULTS[k] === "number" ? Number(v) || 0 : v);
+  }
+  if (!s.t && META) s.t = META.default_topic;
+  S = s;
+}
+function writeHash(patch) {
+  const s = { ...S, ...patch };
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(s)) {
+    if (v === DEFAULTS[k] || v === "" || v == null) continue;
+    p.set(k, BOOL.includes(k) ? (v ? "1" : "0") : String(v));
+  }
+  const h = "#" + p.toString();
+  if (h !== location.hash) location.hash = h; else onHash();
+}
+function fparams(extra) {
+  const p = { t: S.t };
+  if (S.lang) p.lang = S.lang;
+  if (S.region) p.region = S.region;
+  if (S.country) p.country = S.country.toUpperCase().replace(/\s+/g, "");
+  if (S.main) p.main = 1;
+  if (S.nocw) p.nocw = 1;
+  if (S.complete) p.complete = 1;
+  if (S.minw) p.minw = S.minw;
+  if (S.grep) p.grep = S.grep;
+  return { ...p, ...(extra || {}) };
+}
+
+// -------------------------------------------------------------------- api
+const inflight = {};
+async function api(chan, path, params) {
+  if (inflight[chan]) inflight[chan].abort();
+  const ctl = new AbortController();
+  inflight[chan] = ctl;
+  const r = await fetch("/api/" + path + "?" + new URLSearchParams(params || {}), { signal: ctl.signal });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function showError(e) {
+  if (e && e.name === "AbortError") return;
+  $("#error").replaceChildren(e ? el("div", { class: "err", text: String(e.message || e) }) : "");
+}
+
+// ---------------------------------------------------------------- tooltip
+const tip = $("#tip");
+function attachTip(node, value, label) {
+  node.dataset.tipValue = value; node.dataset.tipLabel = label;
+  node.tabIndex = 0;
+}
+function showTip(ev) {
+  const t = ev.target.closest("[data-tip-value]");
+  if (!t) return;
+  tip.replaceChildren(el("strong", { text: t.dataset.tipValue }), el("span", { text: t.dataset.tipLabel }));
+  tip.style.display = "block";
+  const r = t.getBoundingClientRect();
+  const x = ev.clientX ?? (r.left + r.width / 2), y = ev.clientY ?? r.top;
+  tip.style.left = Math.min(window.innerWidth - tip.offsetWidth - 8, x + 12) + "px";
+  tip.style.top = Math.max(8, y - tip.offsetHeight - 10) + "px";
+}
+function hideTip(ev) { if (ev.target.closest && ev.target.closest("[data-tip-value]")) tip.style.display = "none"; }
+document.addEventListener("pointermove", showTip);
+document.addEventListener("focusin", showTip);
+document.addEventListener("pointerout", hideTip);
+document.addEventListener("focusout", hideTip);
+
+// -------------------------------------------------------------- helpers
+function compileRx(p) {
+  if (!p) return null;
+  try { return new RegExp(p.replace(/^\(\?i\)/, ""), "gi"); } catch (e) { return null; }
+}
+function highlighted(text, rx) {
+  const frag = document.createDocumentFragment();
+  if (!rx) { frag.append(text); return frag; }
+  rx.lastIndex = 0;
+  let last = 0, m, guard = 0;
+  while ((m = rx.exec(text)) && guard++ < 1000) {
+    if (!m[0].length) { rx.lastIndex++; continue; }
+    frag.append(text.slice(last, m.index), el("mark", {}, m[0]));
+    last = m.index + m[0].length;
+  }
+  frag.append(text.slice(last));
+  return frag;
+}
+function paragraphs(text, rx, cls) {
+  const box = el("div", { class: cls || "answer" });
+  for (const para of String(text).split(/\n{2,}/)) box.append(el("p", {}, highlighted(para, rx)));
+  return box;
+}
+function questionTail(text, max = 240) {
+  if (!text) return "";
+  const sents = text.trim().split(/(?<=[.?!。？！؟])\s+/);
+  const tail = [];
+  for (let i = sents.length - 1; i >= 0; i--) {
+    if (tail.length && (sents[i] + " " + tail.join(" ")).length > max) break;
+    tail.unshift(sents[i]);
+  }
+  return (tail.length < sents.length ? "… " : "") + tail.join(" ");
+}
+// One chip per tag, deepest only: a child names its parent, which shows in the tooltip.
+function leafTags(tags) {
+  const bySlug = new Map();
+  for (const t of tags) {
+    const prev = bySlug.get(t.slug);
+    bySlug.set(t.slug, prev ? { ...prev, main: prev.main || t.main } : { ...t });
+  }
+  const all = [...bySlug.values()];
+  return all.filter(t => !all.some(o => o.slug.startsWith(t.slug + "--")))
+    .map(t => ({ ...t, parents: all.filter(o => t.slug.startsWith(o.slug + "--")).map(o => o.label) }));
+}
+const qTitle = q => (META.questions.find(x => x.q === q) || {}).title || "";
+function setTopic(spec) { writeHash({ t: spec, iv: "" }); window.scrollTo({ top: 0 }); }
+
+// ---------------------------------------------------------------- sidebar
+function renderSidebar() {
+  const lensBox = $("#lenses");
+  lensBox.replaceChildren(...META.lenses.map(l => {
+    const b = el("button", { class: "lens", title: l.description, onclick: () => setTopic("@" + l.name) },
+      l.title, el("small", { text: "@" + l.name }));
+    b.dataset.spec = "@" + l.name;
+    return b;
+  }));
+  $("#qbtns").replaceChildren(...META.questions.map(q => {
+    const b = el("button", { class: "qbtn", title: q.asked, onclick: () => setTopic("q" + q.q) }, "Q" + q.q);
+    b.dataset.spec = "q" + q.q;
+    return b;
+  }));
+  renderTree("");
+}
+function renderTree(filter) {
+  const f = filter.trim().toLowerCase();
+  const box = $("#tree");
+  box.replaceChildren();
+  const bySlug = Object.fromEntries(TAX.map(t => [t.slug, t]));
+  const match = t => !f || t.label.toLowerCase().includes(f) || t.slug.includes(f);
+  // A tag is shown when it or any descendant matches.
+  const kids = {};
+  for (const t of TAX) {
+    const parent = t.parent_slug && bySlug[t.parent_slug] ? t.parent_slug : null;
+    (kids[parent || ("root:" + t.qkey)] ||= []).push(t);
+  }
+  const visible = t => match(t) || (kids[t.slug] || []).some(visible);
+  const node = t => {
+    const b = el("button", { class: "tag", title: t.slug, onclick: () => setTopic(t.slug) },
+      el("span", { text: t.label }), el("span", { class: "n", text: fmtInt(t.n) }));
+    b.dataset.spec = t.slug;
+    const li = el("li", {}, b);
+    const ch = (kids[t.slug] || []).filter(visible);
+    if (ch.length) li.append(el("ul", { class: "tree" }, ch.map(node)));
+    return li;
+  };
+  for (const q of META.questions) {
+    const det = el("details", { class: "q" }, el("summary", {}, `Q${q.q} · ${q.title}`));
+    let any = false;
+    for (const tx of q.taxonomies) {
+      const roots = (kids["root:" + tx.qkey] || []).filter(visible);
+      if (!roots.length) continue;
+      any = true;
+      if (q.taxonomies.length > 1) det.append(el("div", { class: "taxname", text: tx.list + " (" + tx.qkey + ")" }));
+      det.append(el("ul", { class: "tree" }, roots.map(node)));
+    }
+    if (!any) continue;
+    if (f || (S.t && S.t.startsWith("q" + q.q + "-")) || (S.t && S.t.startsWith("q" + q.q + ".2-"))) det.open = true;
+    box.append(det);
+  }
+  markCurrent();
+}
+function markCurrent() {
+  const parts = (S.t || "").split("+");
+  for (const b of $$("[data-spec]")) b.setAttribute("aria-current", parts.includes(b.dataset.spec) ? "true" : "false");
+}
+
+// ---------------------------------------------------------------- overview
+let OV = null;
+async function loadOverview() {
+  const ov = await api("ov", "overview", fparams());
+  OV = ov;
+  const head = $("#head");
+  const stats = el("div", { class: "stats" },
+    el("div", { class: "stat" }, el("b", { text: fmtInt(ov.n_interviews) }), el("span", { text: "interviews in the topic" })),
+    el("div", { class: "stat" }, el("b", { text: fmtPct(ov.share_of_base) }),
+      el("span", { text: `of ${fmtInt(ov.n_base)} ${ov.base_label}` })),
+    el("div", { class: "stat" }, el("b", { text: fmtPct(ov.share_of_all) }),
+      el("span", { text: `of all ${fmtInt(ov.n_all)} interviews${ov.filters !== "none" ? " matching the filters" : ""}` })),
+    ov.n_main != null ? el("div", { class: "stat" }, el("b", { text: fmtInt(ov.n_main) }), el("span", { text: "with it as the answer's main focus" })) : null,
+    el("div", { class: "stat" }, el("b", { text: ov.median_answer_words != null ? Math.round(ov.median_answer_words) + " words" : "–" }), el("span", { text: "median answer length" })),
+  );
+  const extra = [];
+  if (ov.per_question.length > 1)
+    extra.push(el("div", { class: "note" }, "Answers by question: ", ov.per_question.map(r => `Q${r.q} ${fmtInt(r.n)}`).join(" · ")));
+  if (ov.per_slug.length > 1)
+    extra.push(el("div", { class: "note" }, "Interviews per tag: ", ov.per_slug.map(r => `${r.qkey} ${r.label} ${fmtInt(r.n)}`).join(" · ")));
+  if (ov.slugs && ov.slugs.length === 1)
+    extra.push(el("div", { class: "note" }, el("a", { href: META.explore_url + "#" + ov.slugs[0], target: "_blank", rel: "noopener" }, "Open this tag in Anthropic's explorer ↗")));
+  extra.push(el("div", { class: "note", text: `${fmtInt(ov.n_with_answer)} of ${fmtInt(ov.n_hits)} answers located in their transcript · ${fmtInt(ov.n_with_content_warning)} interviews carry a content warning` }));
+  head.replaceChildren(...[
+    el("h2", { text: ov.topic }),
+    el("div", { class: "def", text: ov.definition + (ov.notes.length ? " — " + ov.notes.join("; ") : "") }),
+    ov.description ? el("div", { class: "def", text: ov.description }) : null,
+    stats, ...extra].filter(Boolean));
+  $("#topicInput").value = S.t;
+}
+
+// ----------------------------------------------------------------- answers
+let ansOffset = 0;
+const PAGE = 20;
+async function loadAnswers(append) {
+  if (!append) ansOffset = 0;
+  const res = await api("ans", "segments", fparams({ n: PAGE, offset: ansOffset, seed: S.seed, order: S.order }));
+  const box = $("#answers");
+  if (!append) box.replaceChildren();
+  const rx = compileRx(S.grep);
+  for (const r of res.rows) box.append(answerCard(r, rx));
+  ansOffset += res.rows.length;
+  $("#ansCount").textContent = `Showing ${fmtInt(ansOffset)} of ${fmtInt(res.total)} interviews`;
+  $("#loadMore").hidden = ansOffset >= res.total;
+  if (!res.rows.length && !append) box.append(el("p", { class: "muted", text: "No answers match." }));
+}
+function answerCard(r, rx) {
+  const cw = r.content_warnings || [];
+  const ask = el("div", { class: "ask", title: "Click to show the interviewer's whole turn" },
+    el("b", { text: "Interviewer: " }), questionTail(r.question_text));
+  ask.addEventListener("click", () => ask.replaceChildren(el("b", { text: "Interviewer: " }), r.question_text || ""));
+  let body;
+  if (r.answer == null) {
+    body = el("p", { class: "muted", text: "This question's turn was not located in the transcript. Open the interview to read it." });
+  } else {
+    const LIM = 1400;
+    const full = () => paragraphs(r.answer, rx);
+    if (r.answer.length > LIM) {
+      body = el("div", {}, paragraphs(r.answer.slice(0, LIM) + " …", rx));
+      body.append(el("button", { class: "linkbtn", onclick: () => body.replaceChildren(full()) }, `Show all (${fmtInt(r.answer.length - LIM)} more characters)`));
+    } else body = full();
+    if (cw.length) {
+      const hidden = body;
+      body = el("div", {}, el("button", { class: "btn", onclick: (e) => e.target.replaceWith(hidden) }, `Show answer (content warning: ${cw.join(", ")})`));
+    }
+  }
+  const chips = el("div", { class: "chips" }, leafTags(r.tags_in_q || []).map(t =>
+    el("button", { class: "chip" + (t.main ? " main" : ""), title: t.slug + (t.parents.length ? " · in " + t.parents.join(" › ") : "") + (t.main ? " · main focus" : ""), onclick: () => setTopic(t.slug) }, t.label)));
+  return el("article", { class: "card" },
+    el("header", {},
+      el("span", { class: "badge", text: "Q" + r.q }),
+      el("span", { text: `${r.country_name} · ${r.language_name}` }),
+      cw.length ? el("span", { class: "cw", text: "⚠ " + cw.join(", ") }) : null,
+      el("span", { class: "spacer" }),
+      el("button", { class: "linkbtn", onclick: () => writeHash({ iv: r.id + ":" + r.q }) }, "Open interview ›")),
+    ask, body, chips,
+    el("div", { class: "idline", text: r.id + (r.user_words != null ? ` · ${r.user_words} words` : "") }));
+}
+
+// --------------------------------------------------------------------- who
+async function loadWho() {
+  const groups = [["language", "Language", 100], ["region", "Region", 50], ["country", "Country", 300]];
+  const results = await Promise.all(groups.map(([by, , minb]) => api("who-" + by, "breakdown", fparams({ by, min_base: minb }))));
+  $("#whoNote").textContent = `Base: ${results[0].base_label}. Rate = share of a group's base interviews that are in the topic. The dashed line marks the overall rate. Lift = rate ÷ overall rate. Groups need a base of at least 100 (language), 50 (region) or 300 (country) interviews.`;
+  const box = $("#who");
+  box.replaceChildren();
+  results.forEach((res, i) => {
+    const [by, title] = groups[i];
+    const rows = res.rows.slice(0, by === "country" ? 40 : 25);
+    if (!rows.length) { box.append(el("div", {}, el("h3", { text: title }), el("p", { class: "muted", text: "No groups large enough." }))); return; }
+    const overall = rows[0].topic_rate_overall;
+    const max = Math.max(overall, ...rows.map(r => r.pct_of_group)) * 1.05;
+    const tbl = el("table", { class: "data" },
+      el("thead", {}, el("tr", {},
+        el("th", { text: title }), el("th", { class: "num", text: "in topic" }), el("th", { class: "num", text: "base" }),
+        el("th", { class: "barcell", text: `rate (dashed: overall ${fmtPct(overall)})` }), el("th", { class: "num", text: "lift" }))),
+      el("tbody", {}, rows.map(r => {
+        const bar = el("div", { class: "bar", style: `width:${(100 * r.pct_of_group / max).toFixed(2)}%` });
+        attachTip(bar, fmtPct(r.pct_of_group), `${r.grp}: ${fmtInt(r.n_topic)} of ${fmtInt(r.n_base)} base interviews`);
+        return el("tr", {},
+          el("td", { text: r.grp }), el("td", { class: "num", text: fmtInt(r.n_topic) }), el("td", { class: "num", text: fmtInt(r.n_base) }),
+          el("td", { class: "barcell" }, el("div", { class: "bar-wrap" },
+            el("div", { class: "track" }, bar, el("div", { class: "ref", style: `left:${(100 * overall / max).toFixed(2)}%` })),
+            el("span", { class: "barval", text: fmtPct(r.pct_of_group) }))),
+          el("td", { class: "num", text: fmtLift(r.lift) }));
+      })));
+    box.append(el("div", {}, el("h3", { text: title }), tbl,
+      res.rows.length > rows.length ? el("div", { class: "note", text: `${res.rows.length - rows.length} more groups not shown (largest first). Use ./tai compare for all.` }) : null));
+  });
+}
+
+// ------------------------------------------------------------------ co-tags
+async function loadCotags() {
+  const res = await api("co", "cooccur", fparams({ q: S.coQ, sort: S.coSort, min_n: S.coMin, top: 60 }));
+  const rows = res.rows;
+  const box = $("#cotags");
+  if (!rows.length) { box.replaceChildren(el("p", { class: "muted", text: "No tags reach the minimum count." })); return; }
+  const max = Math.max(...rows.map(r => Math.max(r.pct_topic, r.pct_rest))) * 1.05;
+  const x = v => (100 * v / max).toFixed(2) + "%";
+  box.replaceChildren(el("table", { class: "data" },
+    el("thead", {}, el("tr", {}, el("th", { text: "Q" }), el("th", { text: "tag" }), el("th", { class: "num", text: "n" }),
+      el("th", { class: "barcell", text: "share of interviews" }), el("th", { class: "num", text: "topic" }),
+      el("th", { class: "num", text: "others" }), el("th", { class: "num", text: "lift" }))),
+    el("tbody", {}, rows.map(r => {
+      const a = r.pct_topic, b = r.pct_rest;
+      const dTopic = el("span", { class: "dot topic", style: `left:${x(a)}` });
+      const dRest = el("span", { class: "dot rest", style: `left:${x(b)}` });
+      attachTip(dTopic, fmtPct(a), `topic interviews with “${r.label}”`);
+      attachTip(dRest, fmtPct(b), `all other interviews with “${r.label}”`);
+      return el("tr", {},
+        el("td", { text: r.qkey }),
+        el("td", { class: "tagcell" }, el("button", { class: "linkbtn", title: r.slug, onclick: () => setTopic(r.slug) }, r.label)),
+        el("td", { class: "num", text: fmtInt(r.n_topic) }),
+        el("td", { class: "barcell" }, el("div", { class: "dots" },
+          el("span", { class: "conn", style: `left:${x(Math.min(a, b))};width:${x(Math.abs(a - b))}` }), dRest, dTopic)),
+        el("td", { class: "num", text: fmtPct(a) }), el("td", { class: "num", text: fmtPct(b) }),
+        el("td", { class: "num", text: fmtLift(r.lift) }));
+    }))));
+}
+
+// ------------------------------------------------------------------ search
+async function runSearch() {
+  const box = $("#sres");
+  if (!S.sq) { box.replaceChildren(); return; }
+  const params = fparams({ pattern: S.sq, role: S.srole, n: 60, seed: "1" });
+  if (S.sscope === "all") delete params.t;
+  if (S.sQ) params.q = S.sQ;
+  const res = await api("search", "search", params);
+  const rx = compileRx(S.sq);
+  const summary = el("div", {},
+    el("p", {}, el("b", { text: `${fmtInt(res.turns)} turns in ${fmtInt(res.interviews)} interviews` }),
+      ` match /${S.sq}/ ${S.sscope === "all" ? "in all interviews" : "within " + (OV ? OV.topic : "this topic")}. Showing a random ${Math.min(60, res.turns)}.`),
+    el("p", { class: "note", text: "By question: " + res.by_q.map(r => `Q${r.q} ${fmtInt(r.interviews)}`).join(" · ") }),
+    el("p", { class: "note", text: "By language: " + res.by_lang.slice(0, 12).map(r => `${r.language} ${fmtInt(r.interviews)}`).join(" · ") }));
+  const items = res.rows.map(r => {
+    const t = r.text.replace(/\s+/g, " ");
+    let snippet = t.slice(0, 400);
+    if (rx) {
+      rx.lastIndex = 0;
+      const m = rx.exec(t);
+      if (m) { const s0 = Math.max(0, m.index - 220), s1 = Math.min(t.length, m.index + m[0].length + 220); snippet = (s0 ? "…" : "") + t.slice(s0, s1) + (s1 < t.length ? "…" : ""); }
+    }
+    return el("div", { class: "kwic" },
+      el("div", { class: "src" }, el("button", { class: "linkbtn", onclick: () => writeHash({ iv: r.id + ":" + r.q }) }, r.id), ` · turn ${r.idx} · Q${r.q} · ${r.language}/${r.country} · ${r.role === "user" ? "participant" : "interviewer"}`),
+      el("div", {}, highlighted(snippet, rx)));
+  });
+  box.replaceChildren(summary, ...items);
+}
+
+// --------------------------------------------------------------- interview
+async function openInterview(spec) {
+  const [id, q] = spec.split(":");
+  const d = $("#drawer");
+  d.hidden = false;
+  let res;
+  try { res = await api("iv", "interview", { id }); } catch (e) { showError(e); return; }
+  const m = res.meta, cw = m.content_warnings || [];
+  const tagsByQ = {};
+  for (const t of res.tags) (tagsByQ[t.q] ||= []).push(t);
+  const rx = compileRx(S.grep || (S.tab === "search" ? S.sq : ""));
+  const body = el("div", { class: "dbody" },
+    el("p", { class: "note", text: `${m.country_name} (${m.country}) · ${m.region} · ${m.language_name} · ${m.n_turns} turns · ${fmtInt(m.user_words)} participant words · questions located ${m.n_anchors}/9` }),
+    cw.length ? el("p", {}, el("span", { class: "cw", text: "⚠ " + cw.join(", ") })) : null);
+  let cur = null, target = null;
+  for (const t of res.turns) {
+    if (t.q !== cur) {
+      cur = t.q;
+      const bar = el("div", { class: "qbar" + (String(t.q) === q ? " current" : "") }, t.q === 0 ? "Greeting" : `Q${t.q} · ${qTitle(t.q)}`);
+      body.append(bar);
+      if (String(t.q) === q) target = bar;
+      if (tagsByQ[t.q]) body.append(el("div", { class: "chips" }, leafTags(tagsByQ[t.q].map(g => ({ ...g, main: g.is_main }))).map(g =>
+        el("button", { class: "chip" + (g.main ? " main" : ""), title: g.slug + (g.parents.length ? " (in " + g.parents.join(" › ") + ")" : ""), onclick: () => setTopic(g.slug) }, g.label))));
+    }
+    body.append(el("div", { class: "turn " + t.role },
+      el("div", { class: "who", text: `[${t.idx}] ${t.role === "user" ? "Participant" : "Interviewer"}${t.is_anchor ? " · asks Q" + t.q : ""}` }),
+      el("div", { class: "txt" }, t.role === "user" ? highlighted(t.text, rx) : t.text)));
+  }
+  d.replaceChildren(
+    el("div", { class: "dhead" }, el("b", { text: id }), el("span", { class: "spacer" }),
+      el("button", { class: "btn", onclick: () => navigator.clipboard && navigator.clipboard.writeText(id) }, "Copy id"),
+      el("button", { class: "btn", onclick: () => writeHash({ iv: "" }) }, "Close ✕")),
+    body);
+  if (target) target.scrollIntoView({ block: "start" }); else d.scrollTop = 0;
+}
+
+// ------------------------------------------------------------- controls
+function syncControls() {
+  $("#f-lang").value = S.lang; $("#f-region").value = S.region; $("#f-country").value = S.country;
+  $("#f-main").checked = S.main; $("#f-nocw").checked = S.nocw; $("#f-complete").checked = S.complete;
+  $("#f-minw").value = S.minw; $("#f-grep").value = S.grep; $("#order").value = S.order;
+  $("#sq").value = S.sq; $("#sscope").value = S.sscope; $("#sQ").value = S.sQ; $("#srole").value = S.srole;
+  $("#coQ").value = S.coQ; $("#coSort").value = S.coSort; $("#coMin").value = S.coMin;
+  for (const b of $$("#tabs button")) b.setAttribute("aria-selected", b.dataset.tab === S.tab ? "true" : "false");
+  for (const tab of ["answers", "who", "cotags", "search"]) $("#tab-" + tab).hidden = tab !== S.tab;
+  markCurrent();
+}
+function bindControls() {
+  const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
+  on("#f-lang", "change", e => writeHash({ lang: e.target.value }));
+  on("#f-region", "change", e => writeHash({ region: e.target.value }));
+  on("#f-country", "change", e => writeHash({ country: e.target.value.trim() }));
+  on("#f-main", "change", e => writeHash({ main: e.target.checked }));
+  on("#f-nocw", "change", e => writeHash({ nocw: e.target.checked }));
+  on("#f-complete", "change", e => writeHash({ complete: e.target.checked }));
+  on("#f-minw", "change", e => writeHash({ minw: Number(e.target.value) || 0 }));
+  on("#f-grep", "change", e => writeHash({ grep: e.target.value.trim() }));
+  on("#order", "change", e => writeHash({ order: e.target.value }));
+  on("#shuffle", "click", () => writeHash({ order: "random", seed: String(Math.floor(Math.random() * 1e6)) }));
+  on("#loadMore", "click", () => loadAnswers(true).catch(showError));
+  on("#coQ", "change", e => writeHash({ coQ: e.target.value }));
+  on("#coSort", "change", e => writeHash({ coSort: e.target.value }));
+  on("#coMin", "change", e => writeHash({ coMin: Number(e.target.value) || 1 }));
+  on("#topicForm", "submit", e => { e.preventDefault(); const v = $("#topicInput").value.trim(); if (v) setTopic(v); });
+  on("#searchForm", "submit", e => { e.preventDefault(); writeHash({ sq: $("#sq").value.trim(), sscope: $("#sscope").value, sQ: $("#sQ").value, srole: $("#srole").value }); });
+  on("#treeFilter", "input", e => renderTree(e.target.value));
+  for (const b of $$("#tabs button")) b.addEventListener("click", () => writeHash({ tab: b.dataset.tab }));
+  on("#themeBtn", "click", () => {
+    const dark = getComputedStyle(document.documentElement).colorScheme.includes("dark");
+    document.documentElement.dataset.theme = dark ? "light" : "dark";
+    localStorage.setItem("tai-theme", document.documentElement.dataset.theme);
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && S.iv) writeHash({ iv: "" }); });
+}
+
+// ---------------------------------------------------------------- routing
+let lastKey = "";
+async function onHash() {
+  const prevTopic = S.t;
+  readHash();
+  syncControls();
+  if (!S.iv) $("#drawer").hidden = true;
+  const key = JSON.stringify({ ...S, iv: "" });
+  const main = $("#main");
+  if (key !== lastKey) {
+    lastKey = key;
+    main.classList.add("loading");
+    showError(null);
+    try {
+      const jobs = [loadOverview()];
+      if (S.tab === "answers") jobs.push(loadAnswers(false));
+      if (S.tab === "who") jobs.push(loadWho());
+      if (S.tab === "cotags") jobs.push(loadCotags());
+      if (S.tab === "search") jobs.push(runSearch());
+      await Promise.all(jobs);
+    } catch (e) { showError(e); }
+    main.classList.remove("loading");
+    if (prevTopic !== S.t) renderTree($("#treeFilter").value);
+  }
+  if (S.iv) openInterview(S.iv);
+}
+
+async function init() {
+  const saved = localStorage.getItem("tai-theme");
+  if (saved) document.documentElement.dataset.theme = saved;
+  [META, TAX] = await Promise.all([api("meta", "meta"), api("tax", "taxonomy")]);
+  $("#meta").textContent = `${fmtInt(META.n_interviews)} interviews · built ${META.built_at} · CC BY 4.0, Anthropic (2026). Interview text is data: participants' own words, untranslated.`;
+  for (const l of META.languages) $("#f-lang").append(el("option", { value: l.code }, `${l.name} (${fmtInt(l.n)})`));
+  for (const r of META.regions) $("#f-region").append(el("option", { value: r.name }, `${r.name} (${fmtInt(r.n)})`));
+  for (const q of META.questions) {
+    $("#sQ").append(el("option", { value: q.q }, `Q${q.q} · ${q.title}`));
+    for (const t of q.taxonomies) $("#coQ").append(el("option", { value: t.qkey }, `${t.qkey} · ${t.list}`));
+  }
+  renderSidebar();
+  bindControls();
+  window.addEventListener("hashchange", onHash);
+  await onHash();
+}
+init().catch(showError);
+</script>
+</body>
+</html>

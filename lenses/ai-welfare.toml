@@ -1,0 +1,3 @@
+name = "AI welfare asks of Anthropic (Q8)"
+description = """Q8 answers tagged "Care for AI welfare": what participants want Anthropic to do about the models' wellbeing."""
+tags = ["q8-develop-ai-more-safely--care-for-ai-welfare"]

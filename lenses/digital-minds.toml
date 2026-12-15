@@ -1,0 +1,12 @@
+name = "Digital minds (all tags)"
+description = """Every tag about AI minds, consciousness, moral status or welfare, in any question: \
+Q9's "AI's mind and moral status", the "AI minds and consciousness" tag shared by Q1-Q4, \
+and Q8's "Care for AI welfare". An interview counts once; each tagged question contributes its answer."""
+tags = [
+  "q9-ai-s-nature-and-meaning--ai-s-mind-and-moral-status",
+  "q1-society-and-ai--ai-minds-and-consciousness",
+  "q2-society-and-ai--ai-minds-and-consciousness",
+  "q3-society-and-ai--ai-minds-and-consciousness",
+  "q4-society-and-ai--ai-minds-and-consciousness",
+  "q8-develop-ai-more-safely--care-for-ai-welfare",
+]
